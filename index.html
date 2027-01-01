@@ -130,12 +130,25 @@
     .upload-tile input { display: none; }
 
     .preview-strip {
-      display: none; gap: 10px; margin-bottom: 12px; align-items: center;
+      display: none; flex-direction: column; gap: 8px; margin-bottom: 12px;
       background: rgba(11, 18, 32, 0.65); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px;
     }
     .preview-strip.show { display: flex; }
-    .preview-strip img { width: 78px; height: 78px; object-fit: cover; border-radius: 9px; border: 1px solid var(--gold); }
+    .preview-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px;
+    }
+    .thumb-item {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 9px; overflow: hidden;
+      border: 1px solid var(--gold); background: #081121;
+    }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-remove {
+      position: absolute; top: 3px; right: 3px; width: 20px; height: 20px;
+      border-radius: 999px; border: none; background: rgba(239,68,68,0.92);
+      color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center; line-height: 1;
+    }
 
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
@@ -313,7 +326,7 @@
 
       <div class="upload-action-grid">
         <label class="upload-tile">
-          <input type="file" accept="image/*" onchange="handleNewPhoto(event)" />
+          <input type="file" accept="image/*" multiple onchange="handleNewPhoto(event)" />
           <span class="big">📁</span>
           <span id="lblUploadFile"></span>
           <small id="lblUploadFileSub" style="color:var(--muted); font-size:11px;"></small>
@@ -327,15 +340,27 @@
       </div>
 
       <div class="preview-strip" id="frontPreviewStrip">
-        <img id="frontPreviewImg" src="" alt="Preview" />
-        <div style="flex:1;">
-          <div style="font-weight:700; color:var(--gold-soft);" id="previewTitle"></div>
-          <div style="font-size:12px; color:var(--muted);" id="previewSub"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <div style="font-weight:700; color:var(--gold-soft); font-size:13.5px;" id="previewTitle"></div>
+            <div style="font-size:11.5px; color:var(--muted);" id="previewSub"></div>
+          </div>
+          <button class="btn btn-sm btn-danger" id="btnRemovePhoto" onclick="clearNewPhoto()"></button>
         </div>
-        <button class="btn btn-sm btn-danger" id="btnRemovePhoto" onclick="clearNewPhoto()"></button>
+        <div class="preview-grid" id="previewGrid"></div>
       </div>
 
       <div class="field-row">
+        <div class="field">
+          <label id="lblCategory"></label>
+          <select id="newCategory">
+            <option value="auto" id="optCatAuto"></option>
+            <option value="ring" id="optCatRing"></option>
+            <option value="jhumka" id="optCatJhumka"></option>
+            <option value="necklace" id="optCatNecklace"></option>
+            <option value="bangle" id="optCatBangle"></option>
+          </select>
+        </div>
         <div class="field">
           <label id="lblImgType"></label>
           <select id="newImageType">
@@ -344,10 +369,11 @@
             <option value="screenshot" id="optShot"></option>
           </select>
         </div>
-        <div class="field">
-          <label id="lblAutoDate"></label>
-          <input type="text" id="newDate" readonly style="opacity:0.85;" />
-        </div>
+      </div>
+
+      <div class="field">
+        <label id="lblAutoDate"></label>
+        <input type="text" id="newDate" readonly style="opacity:0.85;" />
       </div>
 
       <div class="field-row">
@@ -701,13 +727,19 @@
       datePrefix: "📅 তারিখ: ",
       lblNewName: "গহনার নাম (আবশ্যিক — এটি স্টকে সংরক্ষিত হবে) *",
       namePh: "যেমন: ময়ূর ঝুমকো / ফুলের আংটি / সীতাহার লকেট",
-      lblUploadFile: "ফাইল থেকে নিন",
-      lblUploadFileSub: "গ্যালারি / স্ক্রিনশট",
-      lblUploadCam: "ডাইরেক্ট ক্যামেরা",
-      lblUploadCamSub: "এখনই ছবি তুলুন",
-      previewTitle: "✅ মূল ফ্রন্ট ছবি নির্বাচিত",
-      previewSub: "একক ছবি থেকেই মাস্টার ৩ডি ব্লুপ্রিন্ট তৈরি হবে",
-      btnRemovePhoto: "বাদ দিন",
+      lblUploadFile: "ফাইল থেকে নিন (সর্বোচ্চ ১০টি)",
+      lblUploadFileSub: "একাধিক ছবি একসাথে বেছে নিন",
+      lblUploadCam: "ডাইরেক্ট ক্যামেরা (যোগ করুন)",
+      lblUploadCamSub: "প্রতিবার তুললে তালিকায় যোগ হবে",
+      previewTitle: "✅ নির্বাচিত ছবি",
+      previewSub: "সর্বোচ্চ ১০টি ছবি একসাথে অ্যাড করা যাবে",
+      btnRemovePhoto: "সব বাদ দিন",
+      lblCategory: "গহনার ধরন (সঠিক ব্লুপ্রিন্টের জন্য)",
+      optCatAuto: "অটো শনাক্ত (AI দিয়ে)",
+      optCatRing: "আংটি (Ring)",
+      optCatJhumka: "ঝুমকো / কানের দুল",
+      optCatNecklace: "নেকলেস / হার / লকেট",
+      optCatBangle: "চুড়ি / বালা (Bangle)",
       lblImgType: "ছবির ধরন",
       optPhoto: "আসল গহনার ছবি (ফ্রন্ট ভিউ)",
       optSketch: "হাতে আঁকা ডিজাইন/স্কেচ",
@@ -795,13 +827,19 @@
       datePrefix: "📅 Date: ",
       lblNewName: "Ornament Name (Required — Saved to Stock) *",
       namePh: "e.g., Peacock Jhumka / Floral Ring / Necklace",
-      lblUploadFile: "Upload from File",
-      lblUploadFileSub: "Gallery / Screenshot",
-      lblUploadCam: "Direct Camera",
-      lblUploadCamSub: "Take a photo now",
-      previewTitle: "✅ Front Image Selected",
-      previewSub: "Master 3D blueprint will be generated from this image",
-      btnRemovePhoto: "Remove",
+      lblUploadFile: "Upload Files (Max 10)",
+      lblUploadFileSub: "Select multiple photos at once",
+      lblUploadCam: "Direct Camera (Add)",
+      lblUploadCamSub: "Each shot appends to list",
+      previewTitle: "✅ Selected Photos",
+      previewSub: "Up to 10 photos can be added together",
+      btnRemovePhoto: "Clear All",
+      lblCategory: "Ornament Category",
+      optCatAuto: "Auto Detect (AI)",
+      optCatRing: "Ring",
+      optCatJhumka: "Jhumka / Earring",
+      optCatNecklace: "Necklace / Pendant",
+      optCatBangle: "Bangle / Bracelet",
       lblImgType: "Image Type",
       optPhoto: "Real Ornament Photo (Front View)",
       optSketch: "Hand-drawn Design / Sketch",
@@ -887,7 +925,7 @@
   let stockModels = [];
   let activeModelId = null;
   let currentTab = "home";
-  let newFrontDataUrl = null;
+  let uploadedPhotos = [];
   let pressTimer = null;
   let longPressed = false;
   let shiftSettings = { mStart: "09:30", mEnd: "14:00", eStart: "17:00", eEnd: "21:00", breakMins: 35 };
@@ -964,6 +1002,12 @@
     document.getElementById("previewTitle").textContent = t.previewTitle;
     document.getElementById("previewSub").textContent = t.previewSub;
     document.getElementById("btnRemovePhoto").textContent = t.btnRemovePhoto;
+    document.getElementById("lblCategory").textContent = t.lblCategory;
+    document.getElementById("optCatAuto").textContent = t.optCatAuto;
+    document.getElementById("optCatRing").textContent = t.optCatRing;
+    document.getElementById("optCatJhumka").textContent = t.optCatJhumka;
+    document.getElementById("optCatNecklace").textContent = t.optCatNecklace;
+    document.getElementById("optCatBangle").textContent = t.optCatBangle;
     document.getElementById("lblImgType").textContent = t.lblImgType;
     document.getElementById("optPhoto").textContent = t.optPhoto;
     document.getElementById("optSketch").textContent = t.optSketch;
@@ -1053,22 +1097,164 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function renderPhotoStrip() {
+    const strip = document.getElementById("frontPreviewStrip");
+    const grid = document.getElementById("previewGrid");
+    const title = document.getElementById("previewTitle");
+    if (!uploadedPhotos.length) {
+      strip.classList.remove("show");
+      grid.innerHTML = "";
+      return;
+    }
+    strip.classList.add("show");
+    title.textContent = `${I18N[currentLang].previewTitle} (${fmtNum(uploadedPhotos.length)} / ${fmtNum(10)})`;
+    grid.innerHTML = uploadedPhotos.map((src, i) => `
+      <div class="thumb-item">
+        <img src="${src}" alt="Photo ${i + 1}" />
+        <button class="thumb-remove" type="button" onclick="removeSinglePhoto(${i})" title="Remove">×</button>
+      </div>
+    `).join("");
+  }
+
   function handleNewPhoto(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      newFrontDataUrl = ev.target.result;
-      document.getElementById("frontPreviewImg").src = newFrontDataUrl;
-      document.getElementById("frontPreviewStrip").classList.add("show");
-    };
-    reader.readAsDataURL(file);
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const remaining = 10 - uploadedPhotos.length;
+    if (remaining <= 0) {
+      alert(currentLang === "en" ? "Maximum 10 photos allowed." : "সর্বোচ্চ ১০টি ছবি যোগ করা যাবে।");
+      e.target.value = "";
+      return;
+    }
+    files.slice(0, remaining).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        if (uploadedPhotos.length < 10) {
+          uploadedPhotos.push(ev.target.result);
+          renderPhotoStrip();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = "";
+  }
+
+  function removeSinglePhoto(index) {
+    uploadedPhotos.splice(index, 1);
+    renderPhotoStrip();
   }
 
   function clearNewPhoto() {
-    newFrontDataUrl = null;
-    document.getElementById("frontPreviewImg").src = "";
-    document.getElementById("frontPreviewStrip").classList.remove("show");
+    uploadedPhotos = [];
+    renderPhotoStrip();
+  }
+
+  function getCategoryTemplate(category, name, userThumb, lang) {
+    const isEn = lang === "en";
+    if (category === "jhumka") {
+      return JSON.parse(JSON.stringify(isEn ? { ...DEMO_MODEL_BN, ...DEMO_MODEL_EN } : DEMO_MODEL_BN));
+    }
+    if (category === "ring") {
+      return {
+        parts: isEn
+          ? ["Shank/Band Strip", "Crown/Top Plate", "Inner Bezel Frame", "Side Support Wire"]
+          : ["শ্যাঙ্ক/ব্যান্ড পাত", "উপরের ক্রাউন/টপ প্লেট", "ভেতরের বেজেল ফ্রেম", "সাইড সাপোর্ট তার"],
+        masterBlueprint: {
+          dimensions: isEn ? "Band Width: 3.5–5 mm • Crown: 10×8 mm • Thickness: 1.0–1.1 mm" : "ব্যান্ড প্রস্থ: ৩.৫–৫ মিমি • ক্রাউন: ১০×৮ মিমি • পুরুত্ব: ১.০–১.১ মিমি",
+          profileDepth: isEn ? "Comfort-fit circular ring shank tapering cleanly toward raised top crown" : "গোল ব্যান্ড যা উপরের দিকে ক্রমশ সরু হয়ে উঁচু ক্রাউন বেজেলে মিশেছে",
+          wallThickness: isEn ? "Band: 1.0 mm sheet • Frame wire: 0.6 mm • Accent wire: 0.35 mm" : "ব্যান্ড পাত: ১.০ মিমি • ফ্রেম তার: ০.৬ মিমি • নকশা তার: ০.৩৫ মিমি",
+          backStructure: isEn ? "Smooth rounded interior band with open lightweight hollow screen under crown" : "ভেতরের দিক মসৃণ অর্ধবৃত্তাকার; ক্রাউনের নিচে হালকা ফাঁকা স্ক্রিন"
+        },
+        steps: [
+          {
+            id: 1, title: isEn ? "Band Sheet & Support Wire Prep" : "ব্যান্ডের পাত ও সাপোর্ট তার তৈরি", mode: "Reference", minutes: 45, image: userThumb,
+            desc: isEn ? "Roll melted gold into a 1.0 mm flat band strip and draw 0.6 mm/0.35 mm wires." : "গলানো সোনা রোল করে ১.০ মিমি ব্যান্ডের পাত ও ০.৬/০.৩৫ মিমি তার কেটে রাখো।",
+            cutShape: isEn ? "Tapered rectangular strip (band)" : "মাঝে চওড়া দুই প্রান্তে সরু লম্বা স্ট্রিপ (ব্যান্ড পাত)",
+            filePoint: isEn ? "File both cut ends squarely so seam meets with zero gap" : "দুই কাটা প্রান্ত একদম সমকোণে ফাইল করো যাতে জোড়ায় ফাঁকা না থাকে",
+            joinPoint: isEn ? "No soldering yet — sizing & rolling only" : "এই ধাপে ঝালাই নেই — শুধু রোলিং ও মাপ নেওয়া",
+            layerOrder: isEn ? "Base: 1.0 mm band strip • Wire set ready" : "বেস: ১.০ মিমি ব্যান্ড পাত • পাশে রাখো ফ্রেম ও নকশা তার",
+            errorProofCheck: isEn ? "Confirm customer finger size before cutting band length" : "কাটার আগে গ্রাহকের আঙুলের সাইজ অনুযায়ী দৈর্ঘ্য মেপে নাও",
+            tip: isEn ? "Cutting slightly short avoids extra joint filing." : "বেশি বড় কাটলে ওজন বেড়ে যাবে।"
+          },
+          {
+            id: 2, title: isEn ? "Form & Solder Circular Ring Band" : "ম্যান্ড্রেলে ব্যান্ড গোল ও ঝালাই", mode: "Reference", minutes: 55, image: userThumb,
+            desc: isEn ? "Bend the tapered strip around a ring mandrel until ends meet tightly, then solder seam." : "রিং ম্যান্ড্রেলে ব্যান্ড পাতটি ঘুরিয়ে নিখুঁত গোল করো ও দুই প্রান্ত ঝালাই দিয়ে জোড়া দাও।",
+            cutShape: isEn ? "Circular ring loop (matched to finger size)" : "নিখুঁত গোল রিং লুপ (আঙুলের সাইজ অনুযায়ী)",
+            filePoint: isEn ? "Smooth inside seam flush using half-round file" : "ভেতরের জোড়ার জায়গা হাফ-রাউন্ড ফাইল দিয়ে মসৃণ করো",
+            joinPoint: isEn ? "Single butt-joint solder directly across the bottom seam" : "নিচের ব্যান্ডের জোড়ায় একটি সিঙ্গেল সোল্ডার দাও",
+            layerOrder: isEn ? "Single solid 1.0 mm circular shank layer" : "একক মজবুত ১.০ মিমি গোল ব্যান্ড লেয়ার",
+            errorProofCheck: isEn ? "Slide onto ring sizer rod — confirm exact roundness & size" : "রিং গেজ রডে ঢুকিয়ে সাইজ ও গোলত্ব যাচাই করো",
+            tip: isEn ? "Do not overheat seam or metal will thin." : "অতিরিক্ত তাপ দিলে জোড়ার জায়গা পাতলা হয়ে যাবে।"
+          },
+          {
+            id: 3, title: isEn ? "Build Top Crown / Bezel Frame" : "উপরের ক্রাউন ও বেজেল ফ্রেম তৈরি", mode: "Reference", minutes: 80, image: userThumb,
+            desc: isEn ? "Cut top design plate/bezel matching your uploaded photo and layer supporting border wires." : "আপনার আপলোড করা ছবির মতো করে উপরের মূল নকশার পাত ও তারের ফ্রেম গড়ে নাও।",
+            cutShape: isEn ? "Oval / Round / Floral top shape matching photo" : "ছবির সাথে মিলিয়ে গোল / ওভাল / ফুলের শেপে কাটিং",
+            filePoint: isEn ? "Level bottom rim of crown so it seats cleanly on the ring band" : "ক্রাউনের নিচের কিনারা সমতল ফাইল করো যাতে ব্যান্ডের ওপর ভালোভাবে বসে",
+            joinPoint: isEn ? "Solder inner bezel to border wire frame from underneath" : "ভেতরের বেজেল ও বর্ডার ফ্রেম নিচ থেকে ঝালাই দিয়ে আটকাও",
+            layerOrder: isEn ? "Bottom: 0.6 mm bezel seat → Top: sculpted sheet/wire motif" : "নিচে: ০.৬ মিমি বেজেল ফ্রেম → উপরে: ছবির মূল নকশা লেয়ার",
+            errorProofCheck: isEn ? "Hold next to uploaded photo to check exact width/height ratio" : "আপলোড করা ছবির পাশে ধরে চওড়া ও লম্বার অনুপাত মিলিয়ে নাও",
+            tip: isEn ? "Hollow underneath if needed to keep target weight exact." : "ওজন বেশি হলে নিচের দিকটা হালকা ফাঁকা রাখো।",
+            checkpoint: { id: "cp1", label: isEn ? "Weight Checkpoint 1 (After Steps 1–3)" : "ওজন চেকপয়েন্ট ১ (ধাপ ১–৩ শেষ হওয়ার পর)", ratio: 0.72, note: isEn ? "Should be ~72% of target weight." : "মোট টার্গেট ওজনের প্রায় ৭২% হওয়া উচিত।" }
+          },
+          {
+            id: 4, title: isEn ? "Join Crown to Band & Final Level-1 Check" : "ক্রাউন-ব্যান্ড ঝালাই ও ফাইনাল Level-1 চেক", mode: "Reference", minutes: 65, image: userThumb,
+            desc: isEn ? "Center the crown squarely on top of the circular band, solder both shoulders, and verify symmetry." : "গোল ব্যান্ডের ঠিক মাঝখানে ক্রাউনটি বসিয়ে দুই কাঁধে ঝালাই দাও এবং ছবির সাথে পুরো মিল যাচাই করো।",
+            cutShape: isEn ? "No new cutting — alignment & soldering only" : "নতুন কাটিং নেই — শুধু সোজা এলাইনমেন্ট ও ঝালাই",
+            filePoint: isEn ? "Lightly smooth side solder joints without removing design detail" : "পাশের ঝালাইয়ের বাড়তি অংশ হালকা ঘষে মসৃণ করো",
+            joinPoint: isEn ? "Both left & right shoulder joints + center underside contact" : "ডান ও বাম কাঁধের জোড়া এবং নিচের মাঝের সংযোগস্থল",
+            layerOrder: isEn ? "Bottom ring shank → centered upper crown frame" : "নিচে গোল ব্যান্ড → ঠিক উপরে কেন্দ্রে বসানো ক্রাউন",
+            errorProofCheck: isEn ? "Check straight top view so crown is not tilted; verify weight ±2–3%" : "উপর থেকে দেখে নিশ্চিত হও ক্রাউন বাঁকা নয়; ওজন ±২–৩% এর মধ্যে রাখো",
+            tip: isEn ? "Level-2 polishing/engraving happens separately." : "ছিলা ও পালিশ (Level-2) আলাদা কারখানায় হবে।",
+            checkpoint: { id: "cp2", label: isEn ? "Final Weight Checkpoint 2 (Level-1 Complete)" : "চূড়ান্ত ওজন চেকপয়েন্ট ২ (Level-1 সম্পন্ন)", ratio: 1.00, note: isEn ? "Keep within ±2–3% of target weight." : "টার্গেট ওজনের ±২–৩% এর মধ্যে রাখো।" }
+          }
+        ]
+      };
+    }
+    return {
+      parts: isEn
+        ? ["Main Sheet Base", "Frame Wire", "Primary Motif Layer", "Connectors & Clasp/Loops"]
+        : ["মূল পাত বেস", "ফ্রেম তার", "মূল নকশা লেয়ার", "কানেক্টর ও কড়া/হুক"],
+      masterBlueprint: {
+        dimensions: isEn ? "Inferred directly from uploaded photo(s)" : "আপলোড করা ছবিগুলোর অনুপাতে নির্ধারিত মাপ",
+        profileDepth: isEn ? "Enable Gemini API Key in Settings for exact AI photo-by-photo 3D breakdown" : "প্রতিটি নতুন ছবির নির্ভুল AI ব্লুপ্রিন্ট পেতে সেটিংসে Gemini API Key দিন",
+        wallThickness: isEn ? "Standard sheet 0.4–0.8 mm • Wire 0.3–0.6 mm" : "স্ট্যান্ডার্ড পাত ০.৪–০.৮ মিমি • তার ০.৩–০.৬ মিমি",
+        backStructure: isEn ? "Hollow/lightweight backplate matching target weight" : "টার্গেট ওজন মিলিয়ে হালকা ফাঁপা পেছনের গঠন"
+      },
+      steps: [
+        {
+          id: 1, title: isEn ? "Sheet & Wire Prep" : "পাত ও তার তৈরি", mode: "Reference", minutes: 60, image: userThumb,
+          desc: isEn ? "Roll sheet and draw wires matching the ornament proportions in your photo." : "আপনার আপলোড করা ছবির অনুপাত অনুযায়ী পাত ও তার তৈরি করো।",
+          cutShape: isEn ? "Follow silhouette of uploaded photo" : "আপলোড করা ছবির আকার অনুযায়ী কাটিং",
+          filePoint: isEn ? "Remove sharp burrs on all cut edges" : "কাটা ধারগুলোর খসখসে অংশ ফাইল করে মসৃণ করো",
+          joinPoint: isEn ? "No soldering yet" : "এই ধাপে ঝালাই নেই",
+          layerOrder: isEn ? "Base sheet + outer frame wire ready" : "বেস পাত ও বাইরের ফ্রেম তার প্রস্তুত রাখো",
+          errorProofCheck: isEn ? "Verify uniform sheet thickness with calipers" : "ক্যালিপারে পাতের পুরুত্ব সমান আছে কি না দেখো",
+          tip: isEn ? "Keep offcuts together to track gold weight accurately." : "ছাঁট সোনা আলাদা বাটিতে রাখো।"
+        },
+        {
+          id: 2, title: isEn ? "Form Main Design Parts" : "মূল নকশার পার্টস তৈরি", mode: "Reference", minutes: 90, image: userThumb,
+          desc: isEn ? "Build the primary separate motifs shown in your uploaded photos." : "আপলোড করা ছবিগুলো দেখে মূল নকশার আলাদা আলাদা পার্টস তৈরি করো।",
+          cutShape: isEn ? "Match curve/geometry directly to uploaded photo" : "ছবির বাঁক ও জ্যামিতি অনুযায়ী কাটিং",
+          filePoint: isEn ? "Smooth contact edges before assembly" : "জোড়ার আগে সব সংযোগ কিনারা ঘষে সমান করো",
+          joinPoint: isEn ? "Tack-solder sub-parts lightly first" : "আগে হালকা ট্যাক ঝালাই দিয়ে পজিশন ঠিক করো",
+          layerOrder: isEn ? "Bottom base frame → upper decorative wire/sheet layer" : "নিচে বেস ফ্রেম → উপরে নকশার তার/পাত লেয়ার",
+          errorProofCheck: isEn ? "Place parts next to photo to verify proportion match" : "ছবির পাশে রেখে মাপ ও আকৃতি মিলিয়ে নাও",
+          tip: isEn ? "Double-check symmetry before full soldering." : "পূর্ণ ঝালাইয়ের আগে দুই পাশ সমান আছে কি না দেখে নাও।",
+          checkpoint: { id: "cp1", label: isEn ? "Weight Checkpoint 1 (Midway)" : "ওজন চেকপয়েন্ট ১ (মাঝপথে)", ratio: 0.68, note: isEn ? "~68% of target weight." : "মোট টার্গেট ওজনের প্রায় ৬৮% হওয়া উচিত।" }
+        },
+        {
+          id: 3, title: isEn ? "Final Assembly & Level-1 Check" : "পূর্ণ অ্যাসেম্বলি ও ফাইনাল Level-1 চেক", mode: "Reference", minutes: 75, image: userThumb,
+          desc: isEn ? "Join all parts cleanly, fit loops/clasp/post, and verify against uploaded photo." : "সব পার্টস জুড়ে দাও, লুপ/কড়া/হুক লাগাও এবং ছবির সাথে মিলিয়ে Level-1 শেষ করো।",
+          cutShape: isEn ? "Assembly only" : "নতুন কাটিং নেই — শুধু অ্যাসেম্বলি",
+          filePoint: isEn ? "Smooth joint seams lightly" : "জোড়ার দাগ হালকা মসৃণ করো",
+          joinPoint: isEn ? "Complete soldering on all structural joints" : "সব মূল জোড়ায় মজবুত ঝালাই সম্পন্ন করো",
+          layerOrder: isEn ? "Full assembled Level-1 raw model" : "সম্পূর্ণ সংযুক্ত Level-1 র মডেল",
+          errorProofCheck: isEn ? "Check straight alignment & final weight within ±2–3%" : "অ্যালাইনমেন্ট ও ওজন (±২–৩%) যাচাই করো",
+          tip: isEn ? "Level-2 polishing/chasing happens separately." : "ছিলা ও পালিশ (Level-2) আলাদা কারখানায় হবে।",
+          checkpoint: { id: "cp2", label: isEn ? "Final Weight Checkpoint 2 (Level-1 Complete)" : "চূড়ান্ত ওজন চেকপয়েন্ট ২ (Level-1 সম্পন্ন)", ratio: 1.00, note: isEn ? "Keep within ±2–3% of target weight." : "টার্গেট ওজনের ±২–৩% এর মধ্যে রাখো।" }
+        }
+      ]
+    };
   }
 
   async function createModelFromHome() {
@@ -1078,10 +1264,11 @@
     const targetWeight = parseFloat(document.getElementById("newTargetWeight").value) || 10;
     const tolerance = parseFloat(document.getElementById("newTolerance").value) || 3;
     const imgType = document.getElementById("newImageType").value;
+    const selectedCategory = document.getElementById("newCategory").value;
     const dateIso = todayIso();
 
     if (!name) { status.style.display = "block"; status.style.color = "#fcd34d"; status.textContent = t.msgNeedName; return; }
-    if (!newFrontDataUrl) { status.style.display = "block"; status.style.color = "#fcd34d"; status.textContent = t.msgNeedPhoto; return; }
+    if (!uploadedPhotos.length) { status.style.display = "block"; status.style.color = "#fcd34d"; status.textContent = t.msgNeedPhoto; return; }
 
     const apiKey = localStorage.getItem("swarna_gemini_key") || "";
     const outLang = currentLang === "en" ? "English" : "Bengali";
@@ -1090,15 +1277,23 @@
     if (apiKey) {
       status.style.display = "block";
       status.style.color = "#7dd3fc";
-      status.textContent = currentLang === "en" ? "⏳ AI is generating your 3D blueprint plan..." : "⏳ AI ছবি বিশ্লেষণ করে মাস্টার ৩ডি ব্লুপ্রিন্ট তৈরি করছে...";
+      status.textContent = currentLang === "en"
+        ? `⏳ AI is analyzing all ${uploadedPhotos.length} photo(s) to build your exact 3D blueprint...`
+        : `⏳ AI আপনার ${fmtNum(uploadedPhotos.length)}টি ছবি একসাথে বিশ্লেষণ করে সঠিক ৩ডি ব্লুপ্রিন্ট তৈরি করছে...`;
       try {
-        const base64 = newFrontDataUrl.split(",")[1];
-        const prompt = `You are a master goldsmith and 3D jewelry CAD engineer. Analyze the uploaded single ${imgType} front-view image (no side view — infer 3D depth, side profile, hidden back structure, wall thickness, and symmetry). Target weight: ${targetWeight}g (±${tolerance}%). Write EVERY text field in ${outLang}. First create "masterBlueprint", then 5–6 Level-1 ONLY steps (exclude melting at start and Level-2 polishing/chasing). Put weight checkpoints ONLY every 3 steps. Include cutShape, filePoint, joinPoint, layerOrder, errorProofCheck for every step. Strict JSON: {"parts":["string"],"masterBlueprint":{"dimensions":"string","profileDepth":"string","wallThickness":"string","backStructure":"string"},"steps":[{"id":1,"title":"string","mode":"3D Blueprint","minutes":60,"desc":"string","cutShape":"string","filePoint":"string","joinPoint":"string","layerOrder":"string","errorProofCheck":"string","tip":"string","checkpoint":{"id":"cp1","label":"string","ratio":0.6,"note":"string"}|null}]}`;
+        const prompt = `You are a master goldsmith and 3D jewelry CAD engineer. Carefully identify what ornament is shown across the ${uploadedPhotos.length} uploaded ${imgType} photo(s) (category hint: ${selectedCategory}). NEVER output jhumka steps for a ring or vice versa — match the exact ornament in the photos 100%! Target weight: ${targetWeight}g (±${tolerance}%). Write EVERY text field in ${outLang}. First create "masterBlueprint", then 4–6 Level-1 ONLY steps (exclude melting at start and Level-2 polishing/chasing). Put weight checkpoints ONLY every 2–3 steps. Include cutShape, filePoint, joinPoint, layerOrder, errorProofCheck for every step. Strict JSON: {"detectedCategory":"ring|jhumka|necklace|bangle|other","parts":["string"],"masterBlueprint":{"dimensions":"string","profileDepth":"string","wallThickness":"string","backStructure":"string"},"steps":[{"id":1,"title":"string","mode":"3D Blueprint","minutes":60,"desc":"string","cutShape":"string","filePoint":"string","joinPoint":"string","layerOrder":"string","errorProofCheck":"string","tip":"string","checkpoint":{"id":"cp1","label":"string","ratio":0.65,"note":"string"}|null}]}`;
+        const partsPayload = [{ text: prompt }];
+        uploadedPhotos.forEach(dataUrl => {
+          const mimeMatch = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,/);
+          const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
+          const b64 = dataUrl.split(",")[1];
+          partsPayload.push({ inline_data: { mime_type: mime, data: b64 } });
+        });
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: base64 } }] }],
+            contents: [{ parts: partsPayload }],
             generationConfig: { responseMimeType: "application/json" }
           })
         });
@@ -1106,13 +1301,17 @@
         const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!text) throw new Error("Empty AI response");
         const parsed = JSON.parse(text);
+        const cat = parsed.detectedCategory || selectedCategory;
         newModel = {
           id: "model-" + Date.now(), isDemo: false, name, dateIso,
-          sourceLabel: currentLang === "en" ? "AI 3D Blueprint" : "AI ৩ডি ব্লুপ্রিন্ট",
-          thumbnail: newFrontDataUrl, targetWeight, tolerance,
+          sourceLabel: currentLang === "en" ? `AI Vision (${uploadedPhotos.length} photos)` : `AI ভিশন (${fmtNum(uploadedPhotos.length)}টি ছবি)`,
+          thumbnail: uploadedPhotos[0], photos: [...uploadedPhotos], targetWeight, tolerance,
           parts: parsed.parts || [], masterBlueprint: parsed.masterBlueprint,
           doneSteps: {}, measuredWeights: {},
-          steps: (parsed.steps || []).map((s, i) => ({ ...s, image: `assets/step${Math.min(6, i + 1)}.jpg` }))
+          steps: (parsed.steps || []).map((s, i) => ({
+            ...s,
+            image: cat === "jhumka" ? `assets/step${Math.min(6, i + 1)}.jpg` : uploadedPhotos[Math.min(uploadedPhotos.length - 1, i)]
+          }))
         };
       } catch (err) {
         status.style.color = "#fca5a5";
@@ -1120,11 +1319,23 @@
         return;
       }
     } else {
-      const base = JSON.parse(JSON.stringify(currentLang === "en" ? { ...DEMO_MODEL_BN, ...DEMO_MODEL_EN } : DEMO_MODEL_BN));
+      // Offline mode: match selected category accurately — NEVER show Jhumka steps for a Ring!
+      let inferredCat = selectedCategory;
+      if (inferredCat === "auto") {
+        const lower = name.toLowerCase();
+        if (lower.includes("ring") || lower.includes("আংটি")) inferredCat = "ring";
+        else if (lower.includes("jhumka") || lower.includes("ঝুমকো") || lower.includes("দুল") || lower.includes("earring")) inferredCat = "jhumka";
+        else inferredCat = "other";
+      }
+      const tpl = getCategoryTemplate(inferredCat, name, uploadedPhotos[0], currentLang);
       newModel = {
-        ...base, id: "model-" + Date.now(), isDemo: false, name, dateIso,
-        sourceLabel: currentLang === "en" ? "Offline Template" : "অফলাইন টেমপ্লেট",
-        thumbnail: newFrontDataUrl, targetWeight, tolerance, doneSteps: {}, measuredWeights: {}
+        id: "model-" + Date.now(), isDemo: false, name, dateIso,
+        sourceLabel: currentLang === "en"
+          ? `Offline (${inferredCat}) • Add API Key for AI`
+          : `অফলাইন (${inferredCat === "ring" ? "আংটি" : inferredCat === "jhumka" ? "ঝুমকো" : "কাস্টম"}) • লাইভ AI-এর জন্য API Key দিন`,
+        thumbnail: uploadedPhotos[0], photos: [...uploadedPhotos], targetWeight, tolerance,
+        parts: tpl.parts, masterBlueprint: tpl.masterBlueprint,
+        steps: tpl.steps, doneSteps: {}, measuredWeights: {}
       };
     }
 
@@ -1132,6 +1343,7 @@
     saveStock();
     document.getElementById("newName").value = "";
     clearNewPhoto();
+    status.style.display = "none";
     openModel(newModel.id);
   }
 
