@@ -1274,12 +1274,36 @@
     const outLang = currentLang === "en" ? "English" : "Bengali";
     let newModel;
 
-    if (apiKey) {
-      status.style.display = "block";
-      status.style.color = "#7dd3fc";
-      status.textContent = currentLang === "en"
-        ? `⏳ AI is analyzing all ${uploadedPhotos.length} photo(s) to build your exact 3D blueprint...`
-        : `⏳ AI আপনার ${fmtNum(uploadedPhotos.length)}টি ছবি একসাথে বিশ্লেষণ করে সঠিক ৩ডি ব্লুপ্রিন্ট তৈরি করছে...`;
+    status.style.display = "block";
+    status.style.color = "#7dd3fc";
+    status.textContent = currentLang === "en"
+      ? `⏳ Analyzing all ${uploadedPhotos.length} photo(s) with AI...`
+      : `⏳ AI আপনার ${fmtNum(uploadedPhotos.length)}টি ছবি খুঁটিয়ে বিশ্লেষণ করে ব্লুপ্রিন্ট তৈরি করছে...`;
+
+    let aiParsed = null;
+    // 1. Prefer secure Railway backend (/api/analyze using server GEMINI_API_KEY)
+    try {
+      const srvRes = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          photos: uploadedPhotos.slice(0, 10),
+          targetWeight,
+          tolerance,
+          lang: currentLang,
+          imgType,
+          userLabel: finalName
+        })
+      });
+      if (srvRes.ok) {
+        aiParsed = await srvRes.json();
+      }
+    } catch (e) {
+      // Static file mode or server offline; fall through to optional browser key / offline template
+    }
+
+    // 2. Fallback: optional user-supplied browser Gemini API Key
+    if (!aiParsed && apiKey) {
       try {
         const prompt = `You are a master goldsmith (স্বর্ণকার) and micro-precision 3D jewelry CAD engineer. IGNORE the user's text label "${finalName}" when identifying the ornament — inspect EVERY uploaded photo deeply and carefully pixel by pixel (all ${uploadedPhotos.length} image(s)). Determine the exact ornament type (ring, jhumka, earring, stud, necklace, haar, pendant, bangle, bracelet, chain, nose pin, anklet, etc.), stone/motif structure, symmetry, curves, thickness, and hidden back/side construction. NEVER output jhumka steps for a ring or vice versa — match ONLY what is visibly inside the photos! Target weight: ${targetWeight}g (±${tolerance}%). Write EVERY text field in ${outLang}. First create "masterBlueprint", then 4–6 Level-1 ONLY steps (exclude melting at start and Level-2 polishing/chasing/hallmarking). Put weight checkpoints ONLY every 2–3 steps. Include cutShape, filePoint, joinPoint, layerOrder, errorProofCheck for every step. Strict JSON: {"detectedCategory":"ring|jhumka|necklace|bangle|other","parts":["string"],"masterBlueprint":{"dimensions":"string","profileDepth":"string","wallThickness":"string","backStructure":"string"},"steps":[{"id":1,"title":"string","mode":"3D Blueprint","minutes":60,"desc":"string","cutShape":"string","filePoint":"string","joinPoint":"string","layerOrder":"string","errorProofCheck":"string","tip":"string","checkpoint":{"id":"cp1","label":"string","ratio":0.65,"note":"string"}|null}]}`;
         const partsPayload = [{ text: prompt }];
@@ -1300,26 +1324,28 @@
         const json = await res.json();
         const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!text) throw new Error("Empty AI response");
-        const parsed = JSON.parse(text);
-        const cat = parsed.detectedCategory || selectedCategory;
-        newModel = {
-          id: "model-" + Date.now(), isDemo: false, name: finalName, dateIso,
-          sourceLabel: currentLang === "en" ? `AI Vision (${uploadedPhotos.length} photos)` : `AI ভিশন (${fmtNum(uploadedPhotos.length)}টি ছবি)`,
-          thumbnail: uploadedPhotos[0], photos: [...uploadedPhotos], targetWeight, tolerance,
-          parts: parsed.parts || [], masterBlueprint: parsed.masterBlueprint,
-          doneSteps: {}, measuredWeights: {},
-          steps: (parsed.steps || []).map((s, i) => ({
-            ...s,
-            image: cat === "jhumka" ? `assets/step${Math.min(6, i + 1)}.jpg` : uploadedPhotos[Math.min(uploadedPhotos.length - 1, i)]
-          }))
-        };
+        aiParsed = JSON.parse(text);
       } catch (err) {
         status.style.color = "#fca5a5";
         status.textContent = currentLang === "en" ? "❌ AI error. Check API key or network." : "❌ AI বিশ্লেষণে সমস্যা হয়েছে। API Key বা নেট চেক করুন।";
         return;
       }
+    }
+
+    if (aiParsed) {
+      const cat = aiParsed.detectedCategory || selectedCategory;
+      newModel = {
+        id: "model-" + Date.now(), isDemo: false, name: finalName, dateIso,
+        sourceLabel: currentLang === "en" ? `AI Vision (${uploadedPhotos.length} photos)` : `AI ভিশন (${fmtNum(uploadedPhotos.length)}টি ছবি)`,
+        thumbnail: uploadedPhotos[0], photos: [...uploadedPhotos], targetWeight, tolerance,
+        parts: aiParsed.parts || [], masterBlueprint: aiParsed.masterBlueprint,
+        doneSteps: {}, measuredWeights: {},
+        steps: (aiParsed.steps || []).map((s, i) => ({
+          ...s,
+          image: cat === "jhumka" ? `assets/step${Math.min(6, i + 1)}.jpg` : uploadedPhotos[Math.min(uploadedPhotos.length - 1, i)]
+        }))
+      };
     } else {
-      // Offline mode: match selected category accurately — NEVER show Jhumka steps for a Ring!
       let inferredCat = selectedCategory;
       if (inferredCat === "auto") {
         const lower = finalName.toLowerCase();
@@ -1331,8 +1357,8 @@
       newModel = {
         id: "model-" + Date.now(), isDemo: false, name: finalName, dateIso,
         sourceLabel: currentLang === "en"
-          ? `Offline (${inferredCat}) • Add API Key for AI`
-          : `অফলাইন (${inferredCat === "ring" ? "আংটি" : inferredCat === "jhumka" ? "ঝুমকো" : "কাস্টম"}) • লাইভ AI-এর জন্য API Key দিন`,
+          ? `Offline (${inferredCat}) • Set GEMINI_API_KEY on Railway`
+          : `অফলাইন (${inferredCat === "ring" ? "আংটি" : inferredCat === "jhumka" ? "ঝুমকো" : "কাস্টম"}) • লাইভ AI-এর জন্য Railway-তে GEMINI_API_KEY দিন`,
         thumbnail: uploadedPhotos[0], photos: [...uploadedPhotos], targetWeight, tolerance,
         parts: tpl.parts, masterBlueprint: tpl.masterBlueprint,
         steps: tpl.steps, doneSteps: {}, measuredWeights: {}
