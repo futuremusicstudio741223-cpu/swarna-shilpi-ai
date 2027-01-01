@@ -1267,8 +1267,8 @@
     const selectedCategory = document.getElementById("newCategory").value;
     const dateIso = todayIso();
 
-    if (!name) { status.style.display = "block"; status.style.color = "#fcd34d"; status.textContent = t.msgNeedName; return; }
     if (!uploadedPhotos.length) { status.style.display = "block"; status.style.color = "#fcd34d"; status.textContent = t.msgNeedPhoto; return; }
+    const finalName = name || (currentLang === "en" ? `Ornament ${fmtDate(dateIso)}` : `গহনা ${fmtDate(dateIso)}`);
 
     const apiKey = localStorage.getItem("swarna_gemini_key") || "";
     const outLang = currentLang === "en" ? "English" : "Bengali";
@@ -1281,7 +1281,7 @@
         ? `⏳ AI is analyzing all ${uploadedPhotos.length} photo(s) to build your exact 3D blueprint...`
         : `⏳ AI আপনার ${fmtNum(uploadedPhotos.length)}টি ছবি একসাথে বিশ্লেষণ করে সঠিক ৩ডি ব্লুপ্রিন্ট তৈরি করছে...`;
       try {
-        const prompt = `You are a master goldsmith and 3D jewelry CAD engineer. Carefully identify what ornament is shown across the ${uploadedPhotos.length} uploaded ${imgType} photo(s) (category hint: ${selectedCategory}). NEVER output jhumka steps for a ring or vice versa — match the exact ornament in the photos 100%! Target weight: ${targetWeight}g (±${tolerance}%). Write EVERY text field in ${outLang}. First create "masterBlueprint", then 4–6 Level-1 ONLY steps (exclude melting at start and Level-2 polishing/chasing). Put weight checkpoints ONLY every 2–3 steps. Include cutShape, filePoint, joinPoint, layerOrder, errorProofCheck for every step. Strict JSON: {"detectedCategory":"ring|jhumka|necklace|bangle|other","parts":["string"],"masterBlueprint":{"dimensions":"string","profileDepth":"string","wallThickness":"string","backStructure":"string"},"steps":[{"id":1,"title":"string","mode":"3D Blueprint","minutes":60,"desc":"string","cutShape":"string","filePoint":"string","joinPoint":"string","layerOrder":"string","errorProofCheck":"string","tip":"string","checkpoint":{"id":"cp1","label":"string","ratio":0.65,"note":"string"}|null}]}`;
+        const prompt = `You are a master goldsmith (স্বর্ণকার) and micro-precision 3D jewelry CAD engineer. IGNORE the user's text label "${finalName}" when identifying the ornament — inspect EVERY uploaded photo deeply and carefully pixel by pixel (all ${uploadedPhotos.length} image(s)). Determine the exact ornament type (ring, jhumka, earring, stud, necklace, haar, pendant, bangle, bracelet, chain, nose pin, anklet, etc.), stone/motif structure, symmetry, curves, thickness, and hidden back/side construction. NEVER output jhumka steps for a ring or vice versa — match ONLY what is visibly inside the photos! Target weight: ${targetWeight}g (±${tolerance}%). Write EVERY text field in ${outLang}. First create "masterBlueprint", then 4–6 Level-1 ONLY steps (exclude melting at start and Level-2 polishing/chasing/hallmarking). Put weight checkpoints ONLY every 2–3 steps. Include cutShape, filePoint, joinPoint, layerOrder, errorProofCheck for every step. Strict JSON: {"detectedCategory":"ring|jhumka|necklace|bangle|other","parts":["string"],"masterBlueprint":{"dimensions":"string","profileDepth":"string","wallThickness":"string","backStructure":"string"},"steps":[{"id":1,"title":"string","mode":"3D Blueprint","minutes":60,"desc":"string","cutShape":"string","filePoint":"string","joinPoint":"string","layerOrder":"string","errorProofCheck":"string","tip":"string","checkpoint":{"id":"cp1","label":"string","ratio":0.65,"note":"string"}|null}]}`;
         const partsPayload = [{ text: prompt }];
         uploadedPhotos.forEach(dataUrl => {
           const mimeMatch = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,/);
@@ -1303,7 +1303,7 @@
         const parsed = JSON.parse(text);
         const cat = parsed.detectedCategory || selectedCategory;
         newModel = {
-          id: "model-" + Date.now(), isDemo: false, name, dateIso,
+          id: "model-" + Date.now(), isDemo: false, name: finalName, dateIso,
           sourceLabel: currentLang === "en" ? `AI Vision (${uploadedPhotos.length} photos)` : `AI ভিশন (${fmtNum(uploadedPhotos.length)}টি ছবি)`,
           thumbnail: uploadedPhotos[0], photos: [...uploadedPhotos], targetWeight, tolerance,
           parts: parsed.parts || [], masterBlueprint: parsed.masterBlueprint,
@@ -1322,14 +1322,14 @@
       // Offline mode: match selected category accurately — NEVER show Jhumka steps for a Ring!
       let inferredCat = selectedCategory;
       if (inferredCat === "auto") {
-        const lower = name.toLowerCase();
+        const lower = finalName.toLowerCase();
         if (lower.includes("ring") || lower.includes("আংটি")) inferredCat = "ring";
         else if (lower.includes("jhumka") || lower.includes("ঝুমকো") || lower.includes("দুল") || lower.includes("earring")) inferredCat = "jhumka";
         else inferredCat = "other";
       }
-      const tpl = getCategoryTemplate(inferredCat, name, uploadedPhotos[0], currentLang);
+      const tpl = getCategoryTemplate(inferredCat, finalName, uploadedPhotos[0], currentLang);
       newModel = {
-        id: "model-" + Date.now(), isDemo: false, name, dateIso,
+        id: "model-" + Date.now(), isDemo: false, name: finalName, dateIso,
         sourceLabel: currentLang === "en"
           ? `Offline (${inferredCat}) • Add API Key for AI`
           : `অফলাইন (${inferredCat === "ring" ? "আংটি" : inferredCat === "jhumka" ? "ঝুমকো" : "কাস্টম"}) • লাইভ AI-এর জন্য API Key দিন`,
