@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>SwarnaShilpi AI — Gold Ornament 3D Blueprint Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121c30;
+      --surface-2: #192640;
+      --border: #263859;
+      --gold: #f5b942;
+      --gold-soft: #fbd887;
+      --gold-dim: rgba(245, 185, 66, 0.14);
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #162440 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #1d2d4a, #0e1729);
+      border: 1.5px solid rgba(245, 185, 66, 0.7);
+      display: grid; place-items: center;
+      box-shadow: 0 4px 14px rgba(245, 185, 66, 0.25);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16.5px; font-weight: 700; color: var(--gold-soft); line-height: 1.15; }
+    .brand p { font-size: 11px; color: var(--muted); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: rgba(11, 18, 32, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      gap: 6px;
+    }
+    .nav-btn {
+      font-family: inherit; background: transparent;
+      border: 1px solid transparent; color: var(--muted);
+      border-radius: 12px; padding: 7px 6px; font-size: 12px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; transition: all 0.15s ease; position: relative;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1.1; }
+    .nav-btn.active { color: var(--gold-soft); background: var(--gold-dim); border-color: rgba(245, 185, 66, 0.35); }
+    .nav-count {
+      position: absolute; top: 4px; right: 22%;
+      background: var(--gold); color: #0b1220;
+      font-size: 10px; font-weight: 700; border-radius: 999px;
+      padding: 0 5px; min-width: 16px; text-align: center;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 16px; font-weight: 700; color: var(--gold-soft);
+      margin-bottom: 10px; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .btn {
+      font-family: inherit; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+      padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--gold); background: #1f3052; }
+    .btn-primary { background: linear-gradient(135deg, #f5b942, #d49422); color: #0b1220; border-color: transparent; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+    .btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .btn-success { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.5); color: #86efac; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .field input, .field select, .field textarea {
+      font-family: inherit; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); padding: 9px 11px; font-size: 14px; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold); }
+
+    .upload-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .upload-tile {
+      border: 1.5px dashed #3b5582; background: rgba(11, 18, 32, 0.55);
+      border-radius: 12px; padding: 16px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 4px; cursor: pointer; color: var(--text);
+      font-size: 13.5px; font-weight: 600; transition: all 0.15s;
+    }
+    .upload-tile:hover { border-color: var(--gold); background: rgba(245,185,66,0.06); }
+    .upload-tile .big { font-size: 26px; }
+    .upload-tile input { display: none; }
+
+    .preview-strip {
+      display: none; gap: 10px; margin-bottom: 12px; align-items: center;
+      background: rgba(11, 18, 32, 0.65); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px;
+    }
+    .preview-strip.show { display: flex; }
+    .preview-strip img { width: 78px; height: 78px; object-fit: cover; border-radius: 9px; border: 1px solid var(--gold); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .badge-gold { background: var(--gold-dim); color: var(--gold-soft); border: 1px solid rgba(245,185,66,0.35); }
+    .badge-green { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+    .badge-amber { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .badge-red { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .badge-cyan { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+
+    .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .stock-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; cursor: pointer;
+      user-select: none; transition: transform 0.15s, border-color 0.15s;
+    }
+    .stock-card:hover { border-color: var(--gold); }
+    .stock-card.pressing { transform: scale(0.97); border-color: var(--red); }
+    .stock-thumb { height: 155px; background: #081121; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .stock-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stock-date-pill {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(11,18,32,0.88); border: 1px solid var(--border);
+      color: var(--gold-soft); font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    }
+    .stock-body { padding: 12px 14px; }
+    .stock-body h3 { font-size: 15.5px; color: var(--text); margin-bottom: 4px; }
+    .stock-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+    .stock-hint {
+      font-size: 11px; color: var(--muted); padding: 7px 14px;
+      border-top: 1px solid var(--border); background: rgba(11,18,32,0.45);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); }
+    .kpi-value { font-size: 18px; font-weight: 700; color: var(--gold-soft); margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .step-card.done { border-color: rgba(34,197,94,0.65); }
+    .step-img-wrap {
+      position: relative; background: #081121; aspect-ratio: 16/10;
+      overflow: hidden; cursor: zoom-in; border-bottom: 1px solid var(--border);
+    }
+    .step-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .step-num-pill {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(11,18,32,0.88); border: 1px solid var(--gold);
+      color: var(--gold-soft); font-weight: 700; font-size: 12.5px;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .step-mode-pill {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(11,18,32,0.88); border: 1px solid rgba(56,189,248,0.5);
+      color: #7dd3fc; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .step-body { padding: 13px 15px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .step-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .step-head h3 { font-size: 15.5px; color: var(--text); }
+    .step-time { font-size: 12px; color: var(--gold-soft); font-weight: 600; white-space: nowrap; }
+    .spec-box {
+      background: rgba(11, 18, 32, 0.65); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; display: grid; gap: 5px; font-size: 12.5px;
+    }
+    .spec-row { display: flex; gap: 6px; align-items: flex-start; color: #e2e8f0; }
+    .spec-label { color: var(--gold-soft); font-weight: 700; white-space: nowrap; min-width: 102px; }
+    .step-footer {
+      padding: 10px 14px; border-top: 1px solid var(--border);
+      background: rgba(11,18,32,0.45); display: flex; justify-content: space-between; gap: 8px;
+    }
+
+    .checkpoint-card {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(245,185,66,0.11), rgba(18,28,48,0.96));
+      border: 1.5px solid rgba(245,185,66,0.45);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .checkpoint-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .checkpoint-controls input {
+      width: 118px; font-family: inherit; background: var(--bg);
+      border: 1px solid var(--gold); border-radius: 9px; color: var(--text);
+      padding: 7px 10px; font-size: 14px; font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4,8,16,0.86); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-img { max-width: 960px; width: 100%; background: #081121; border-radius: 14px; overflow: hidden; border: 1px solid var(--gold); }
+    .modal-img img { width: 100%; max-height: 80vh; object-fit: contain; display: block; }
+    .modal-img-caption {
+      padding: 11px 16px; display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface); border-top: 1px solid var(--border);
+    }
+
+    .progress-bar { width: 100%; height: 9px; border-radius: 999px; background: var(--bg); overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #f5b942, #22c55e); width: 0%; transition: width 0.3s ease; }
+
+    @media print {
+      header, .bottom-nav, .no-print, .step-footer button { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; padding-bottom: 0; }
+      .card, .step-card, .checkpoint-card, .kpi { background: #ffffff !important; border-color: #cbd5e1 !important; color: #111827 !important; break-inside: avoid; }
+      .spec-box { background: #f8fafc !important; color: #111827 !important; }
+      .spec-row, .step-desc, .kpi-label, .kpi-sub { color: #1e293b !important; }
+      .card-title, .kpi-value, .spec-label { color: #92400e !important; }
+      .view { display: none !important; }
+      #viewDetail { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo" aria-label="SwarnaShilpi AI Logo">
+      <!-- Custom Gold Jhumka / Diamond CAD Logo -->
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFE49E"/>
+            <stop offset="0.5" stop-color="#F5B942"/>
+            <stop offset="1" stop-color="#C98A1C"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 3L21 9H11L16 3Z" fill="url(#goldGrad)"/>
+        <circle cx="16" cy="11.5" r="2.2" stroke="url(#goldGrad)" stroke-width="1.6"/>
+        <path d="M7.5 22C7.5 16.8 11.3 13.5 16 13.5C20.7 13.5 24.5 16.8 24.5 22H7.5Z" fill="url(#goldGrad)" fill-opacity="0.22" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9.5 18.5H22.5" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <circle cx="10" cy="25.5" r="1.8" fill="url(#goldGrad)"/>
+        <circle cx="16" cy="26.5" r="2.1" fill="url(#goldGrad)"/>
+        <circle cx="22" cy="25.5" r="1.8" fill="url(#goldGrad)"/>
+        <line x1="10" y1="22" x2="10" y2="23.8" stroke="url(#goldGrad)" stroke-width="1.2"/>
+        <line x1="16" y1="22" x2="16" y2="24.4" stroke="url(#goldGrad)" stroke-width="1.2"/>
+        <line x1="22" y1="22" x2="22" y2="23.8" stroke="url(#goldGrad)" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div>
+      <h1 id="brandTitle">স্বর্ণশিল্পী AI</h1>
+      <p id="brandSub">Level-1 থ্রিডি ব্লুপ্রিন্ট ও মডেল স্টক</p>
+    </div>
+  </div>
+  <div class="no-print" style="display:flex; gap:6px; align-items:center;">
+    <button class="btn btn-sm" id="langToggleBn" onclick="setLang('bn')" style="padding:5px 9px;">বাংলা</button>
+    <button class="btn btn-sm" id="langToggleEn" onclick="setLang('en')" style="padding:5px 9px;">EN</button>
+    <button class="btn btn-sm" onclick="switchTab('share')" aria-label="Settings">⚙️</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TAB 1: HOME -->
+  <section id="viewHome" class="view active">
+    <div class="card">
+      <div class="card-title">
+        <span id="homeTitle"></span>
+        <span class="badge badge-gold" id="autoDateBadge"></span>
+      </div>
+
+      <div class="field">
+        <label id="lblNewName"></label>
+        <input type="text" id="newName" />
+      </div>
+
+      <div class="upload-action-grid">
+        <label class="upload-tile">
+          <input type="file" accept="image/*" onchange="handleNewPhoto(event)" />
+          <span class="big">📁</span>
+          <span id="lblUploadFile"></span>
+          <small id="lblUploadFileSub" style="color:var(--muted); font-size:11px;"></small>
+        </label>
+        <label class="upload-tile">
+          <input type="file" accept="image/*" capture="environment" onchange="handleNewPhoto(event)" />
+          <span class="big">📷</span>
+          <span id="lblUploadCam"></span>
+          <small id="lblUploadCamSub" style="color:var(--muted); font-size:11px;"></small>
+        </label>
+      </div>
+
+      <div class="preview-strip" id="frontPreviewStrip">
+        <img id="frontPreviewImg" src="" alt="Preview" />
+        <div style="flex:1;">
+          <div style="font-weight:700; color:var(--gold-soft);" id="previewTitle"></div>
+          <div style="font-size:12px; color:var(--muted);" id="previewSub"></div>
+        </div>
+        <button class="btn btn-sm btn-danger" id="btnRemovePhoto" onclick="clearNewPhoto()"></button>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label id="lblImgType"></label>
+          <select id="newImageType">
+            <option value="photo" id="optPhoto"></option>
+            <option value="sketch" id="optSketch"></option>
+            <option value="screenshot" id="optShot"></option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="lblAutoDate"></label>
+          <input type="text" id="newDate" readonly style="opacity:0.85;" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label id="lblTargetW"></label>
+          <input type="number" id="newTargetWeight" step="0.01" value="10.00" />
+        </div>
+        <div class="field">
+          <label id="lblTol"></label>
+          <select id="newTolerance">
+            <option value="2">±2%</option>
+            <option value="2.5">±2.5%</option>
+            <option value="3" selected>±3%</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnCreateModel" style="width:100%; padding:12px; font-size:15px;" onclick="createModelFromHome()"></button>
+      <div id="createStatus" style="margin-top:10px; font-size:13px; display:none;"></div>
+    </div>
+
+    <div class="card" style="background:rgba(56,189,248,0.06); border-color:rgba(56,189,248,0.28);">
+      <div style="font-size:13px; color:#bae6fd;" id="homeTipBox"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MODEL STOCK -->
+  <section id="viewStock" class="view">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-title" style="margin-bottom:4px;">
+        <span id="stockTitle"></span>
+        <span class="badge badge-gold" id="stockTotalBadge"></span>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted);" id="stockSub"></p>
+    </div>
+    <div class="stock-grid" id="stockGrid"></div>
+  </section>
+
+  <!-- DETAIL VIEW -->
+  <section id="viewDetail" class="view">
+    <div class="card no-print" style="padding:12px 14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+      <button class="btn btn-sm" id="btnBackStock" onclick="switchTab('stock')"></button>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-sm" id="btnSharePdf" onclick="shareModelPDF()"></button>
+        <button class="btn btn-sm btn-primary" id="btnPrint" onclick="window.print()"></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span id="detailTitle"></span>
+        <span class="badge badge-cyan" id="detailDateBadge"></span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label" id="lblKpiHours"></div>
+          <div class="kpi-value" id="kpiTotalHours"></div>
+          <div class="kpi-sub" id="kpiDays"></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="lblKpiWeight"></div>
+          <div class="kpi-value" id="kpiTargetWeight"></div>
+          <div class="kpi-sub" id="kpiWeightRange"></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="lblKpiDaily"></div>
+          <div class="kpi-value" id="kpiDailyNet"></div>
+          <div class="kpi-sub" id="kpiShiftText"></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="lblKpiProg"></div>
+          <div class="kpi-value" id="kpiProgress"></div>
+          <div class="kpi-sub" id="kpiCheckpoints"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-bottom:4px;">
+        <span id="lblProgBar"></span>
+        <span id="progressPct"></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:6px;" id="partChipList"></div>
+    </div>
+
+    <div class="card" style="border-color:rgba(56,189,248,0.45); background:linear-gradient(135deg, rgba(16,32,58,0.96), rgba(11,18,32,0.98));">
+      <div class="card-title" style="margin-bottom:8px;">
+        <span id="lblMasterBpTitle"></span>
+        <span class="badge badge-cyan" id="bpSourceBadge"></span>
+      </div>
+      <div id="masterBlueprintBody" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:13px;"></div>
+    </div>
+
+    <div class="steps-grid" id="stepsGrid"></div>
+  </section>
+
+  <!-- TAB 3: PHONE SHARE & SETTINGS -->
+  <section id="viewShare" class="view">
+    <div class="card">
+      <div class="card-title"><span id="shareTitle"></span></div>
+      <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:12px;" id="shareDesc"></p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-primary" id="btnShareApp" onclick="shareAppLink()"></button>
+        <button class="btn" id="btnCopyLink" onclick="copyAppLink()"></button>
+        <button class="btn" id="btnExportBackup" onclick="exportStockBackup()"></button>
+        <label class="btn" style="cursor:pointer;">
+          <span id="btnImportBackup"></span>
+          <input type="file" accept="application/json" style="display:none;" onchange="importStockBackup(event)" />
+        </label>
+      </div>
+      <div id="shareMsg" style="margin-top:10px; font-size:13px; color:#86efac; display:none;"></div>
+
+      <div style="margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; gap:16px; background:rgba(11,18,32,0.65); border:1px solid var(--border); border-radius:12px; padding:14px;">
+        <img id="qrCodeImg" src="" alt="QR Code" style="width:148px; height:148px; background:#fff; padding:6px; border-radius:10px;" />
+        <div style="flex:1; min-width:200px;">
+          <div style="font-weight:700; color:var(--gold-soft); margin-bottom:4px;" id="qrTitle"></div>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:8px;" id="qrDesc"></p>
+          <input type="text" id="qrUrlInput" style="width:100%; font-family:inherit; background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); padding:7px 9px; font-size:12.5px;" oninput="updateQrCode()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="settingsTitle"></span></div>
+      <div class="field-row">
+        <div class="field">
+          <label id="lblMStart"></label>
+          <input type="time" id="mStart" value="09:30" />
+        </div>
+        <div class="field">
+          <label id="lblMEnd"></label>
+          <input type="time" id="mEnd" value="14:00" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label id="lblEStart"></label>
+          <input type="time" id="eStart" value="17:00" />
+        </div>
+        <div class="field">
+          <label id="lblEEnd"></label>
+          <input type="time" id="eEnd" value="21:00" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label id="lblBreak"></label>
+          <input type="number" id="breakMins" value="35" min="0" max="180" />
+        </div>
+        <div class="field">
+          <label id="lblApiKey"></label>
+          <input type="password" id="geminiKey" placeholder="AIza..." />
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnSaveSettings" onclick="saveSettings()"></button>
+    </div>
+  </section>
+</div>
+
+<nav class="bottom-nav no-print">
+  <button class="nav-btn active" id="navHome" onclick="switchTab('home')">
+    <span class="ico">🏠</span>
+    <span id="navHomeLbl"></span>
+  </button>
+  <button class="nav-btn" id="navStock" onclick="switchTab('stock')">
+    <span class="ico">📦</span>
+    <span id="navStockLbl"></span>
+    <span class="nav-count" id="stockCountBadge">0</span>
+  </button>
+  <button class="nav-btn" id="navShare" onclick="switchTab('share')">
+    <span class="ico">📲</span>
+    <span id="navShareLbl"></span>
+  </button>
+</nav>
+
+<div class="modal-backdrop" id="imgModal" onclick="if(event.target===this) closeModal('imgModal')">
+  <div class="modal-img">
+    <img id="zoomImg" src="" alt="3D Blueprint" />
+    <div class="modal-img-caption">
+      <span id="zoomCaption" style="font-weight:600; color:var(--gold-soft);"></span>
+      <button class="btn btn-sm" id="btnCloseModal" onclick="closeModal('imgModal')"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEMO_MODEL_BN = {
+    id: "demo-jhumka-001",
+    isDemo: true,
+    name: "বাঙালি সোনার ঝুমকো (ডেমো)",
+    dateIso: "2026-12-27",
+    sourceLabel: "ফ্রন্ট ভিউ ডেমো (3D Blueprint)",
+    thumbnail: "assets/step6.jpg",
+    targetWeight: 12.00,
+    tolerance: 3,
+    parts: ["পাত (0.4mm)", "তার (0.6mm / 0.3mm)", "উপরের টপস (Dome + Bezel)", "মাঝের লিংক রিং", "ঝুমকোর ঘণ্টার খোল", "নকশার ৩টি রিং", "১২টি ঘুঙুর ও লুপ", "ডাঁটি ও পুশ"],
+    masterBlueprint: {
+      dimensions: "মোট উচ্চতা: ~৩৮ মিমি • টপস ব্যাস: ~১২ মিমি • ঘণ্টার নিচের ব্যাস: ~১৫ মিমি",
+      profileDepth: "অনুমিত সাইড গভীরতা: ঘণ্টাটি গোলাকার ৩ডি শঙ্কু (৩৬০° সিমেট্রিক), টপসটি ২.৫ মিমি উঁচু ডোম",
+      wallThickness: "পাত পুরুত্ব: ০.৪০ মিমি • মূল ফ্রেম তার: ০.৬০ মিমি • নকশা/দানা তার: ০.৩০ মিমি",
+      backStructure: "পেছনে সমতল টপস বেস, ঠিক কেন্দ্রে ৯০° ডাঁটি ও পুশ/স্ক্রু ক্যাপ, খোলের ভেতর ফাঁপা"
+    },
+    steps: [
+      {
+        id: 1, title: "সোনার পাত ও তার তৈরি", mode: "3D Blueprint", minutes: 75, image: "assets/step1.jpg",
+        desc: "গলানো সোনা রোল করে ০.৪ মিমি পাত বানাও। একই সাথে ০.৬ মিমি ও ০.৩ মিমি গোল তার টেনে সোজা করে আলাদা রাখো।",
+        cutShape: "চৌকো/লম্বা স্ট্রিপ (পাত) + সোজা গোল তার",
+        filePoint: "পাতের কাটা ধারগুলোর খসখসে কোণা (burr) হালকা ফাইল করে মসৃণ করো",
+        joinPoint: "এই ধাপে কোনো ঝালাই নেই — শুধু কাটিং ও রোলিং",
+        layerOrder: "বেস লেয়ার: ০.৪মিমি পাত • আলাদা রাখো: ০.৬মিমি ফ্রেম তার ও ০.৩মিমি নকশা তার",
+        errorProofCheck: "ক্যালিপার দিয়ে পাতের ৪ কোণাতেই ০.৪মিমি সমান আছে কি না যাচাই করো",
+        tip: "পাতের পুরুত্ব সব জায়গায় সমান না হলে ওজন ২–৩% বেড়ে যেতে পারে।"
+      },
+      {
+        id: 2, title: "উপরের টপস (Stud Base ও ফ্রেম)", mode: "3D Model", minutes: 110, image: "assets/step2.jpg",
+        desc: "পাত কেটে গোল ডোম (টুপি) বানাও এবং তার দিয়ে ভেতরের বেজেল ও দানাদার বর্ডার ফ্রেম তৈরি করে আলাদা রাখো।",
+        cutShape: "গোল (Round) — টপ ডোম পাত • রিং (Circle) — বর্ডার তার",
+        filePoint: "ডোমের নিচের গোল কিনারা সমতল টেবিলে ফাইল করে একদম সমান করো",
+        joinPoint: "ডোমের নিচের কিনারার চারপাশে ভেতরের বর্ডার রিংটি ৪ জায়গায় ট্যাক ঝালাই দিয়ে পূর্ণ জোড়া দাও",
+        layerOrder: "নিচে: ০.৬মিমি গোল বেস ফ্রেম → মাঝখানে: ০.৪মিমি গোল ডোম পাত → উপরে: ০.৩মিমি দানাদার তার",
+        errorProofCheck: "সমতল প্লেটের ওপর বসিয়ে দেখো ডোমটি চারদিক দিয়ে সমানভাবে বসে কি না",
+        tip: "ছবির সাথে ফুলের বাইরের ব্যাস (Diameter) মিলিয়ে মেপে নাও।"
+      },
+      {
+        id: 3, title: "ঝুমকোর ঘণ্টার খোল ও নকশার রিং", mode: "3D Exploded", minutes: 145, image: "assets/step3.jpg",
+        desc: "ঘণ্টার ফাঁপা খোলটি পাত থেকে ডাই দিয়ে তোলো। এর গায়ে বসানোর জন্য ৩টি মাপের সূক্ষ্ম রিং আলাদা করে বানাও।",
+        cutShape: "অর্ধবৃত্ত / চাঁদের মতো (Crescent) কেটে শঙ্কু বা ঘণ্টা ডোম তৈরি করো",
+        filePoint: "খোলের নিচের মুখ (Rim) ও উপরের চূড়ার ছিদ্রের চারপাশ মসৃণভাবে ঘষে সমান করো",
+        joinPoint: "প্রতিটি রিং খোলের গায়ে বসানোর আগে দুই প্রান্ত মিলিয়ে ক্লোজ ঝালাই দাও",
+        layerOrder: "ভেতরে: ফাঁপা ০.৪মিমি খোল → বাইরে উপরের-মাঝ-নিচ ক্রমে ৩টি ০.৩মিমি/০.৬মিমি নকশার রিং",
+        errorProofCheck: "পাশাপাশি ২টি খোলের উচ্চতা ও নিচের ব্যাস একই মাপের কি না ক্যালিপারে মেপে নাও",
+        tip: "দুটি কানের ঝুমকোর খোলের উচ্চতা যেন একেবারে সমান হয়।",
+        checkpoint: { id: "cp1", label: "ওজন চেকপয়েন্ট ১ (ধাপ ১–৩ শেষ হওয়ার পর)", ratio: 0.62, note: "মোট টার্গেট ওজনের প্রায় ৬২% হওয়া উচিত।" }
+      },
+      {
+        id: 4, title: "ঝালর, ঘুঙুর ও লুপ তৈরি", mode: "3D Parts", minutes: 90, image: "assets/step4.jpg",
+        desc: "নিচের ঝালরের জন্য ১২টি ছোট সোনার ঘুঙুর/ড্রপ বল এবং জোড়া দেওয়ার জন্য সমান মাপের গোল কড়া তৈরি করো।",
+        cutShape: "ছোট গোল (Ball/Teardrop) ও স্প্রিং কেটে গোল কড়া (Jump Ring)",
+        filePoint: "কড়ার কাটা দুই মুখ সমতল করে ঘষে নাও যাতে ফাঁকা না থাকে",
+        joinPoint: "প্রতিটি ঘুঙুরের মাথায় একটি ছোট কড়া লুপ বসিয়ে শক্ত করে ঝালাই দাও",
+        layerOrder: "ভেতরে/নিচে: ঘুঙুর ড্রপ বল → তার ঠিক উপরে: ০.৩মিমি গোল লুপ কড়া",
+        errorProofCheck: "১২টি ঘুঙুরের প্রতিটির সাইজ সমান কি না এক লাইনে সাজিয়ে মিলিয়ে নাও",
+        tip: "সবগুলো ঘুঙুর সমান ওজনের না হলে ঝুমকো একদিকে ঝুঁকে থাকবে।"
+      },
+      {
+        id: 5, title: "সব পার্টস ঝালাই ও অ্যাসেম্বলি", mode: "3D Assembly", minutes: 120, image: "assets/step5.jpg",
+        desc: "উপরের টপসের সাথে মাঝের কড়া লাগাও। তারপর খোলের গায়ে ৩টি রিং এবং নিচে ১২টি ঘুঙুর ক্রমান্বয়ে ঝালাই করে জুড়ে দাও।",
+        cutShape: "কোনো নতুন কাটিং নেই — শুধু পূর্বে কাটা পার্টগুলোর সংযোজন",
+        filePoint: "ঝালাইয়ের আগে সব জোড়ার পৃষ্ঠ হালকা ঘষে পরিষ্কার করো",
+        joinPoint: "১) টপস+লিংক কড়া  ২) খোলের চূড়া+লিংক কড়া  ৩) খোলের গা+৩টি রিং  ৪) নিচের রিম+১২টি ঘুঙুর",
+        layerOrder: "উপরের টপস → মাঝের কড়া → ঘণ্টার খোল (ভেতরে) ও ৩টি রিং (বাইরে) → নিচে ১২টি ঘুঙুর",
+        errorProofCheck: "হালকা ঝাঁকিয়ে দেখো কোনো রিং বা ঘুঙুর আলগা আছে কি না",
+        tip: "বেশি ঝালাইয়ের পান দিলে খোল ভারী হয়ে যাবে—সাবধানে হালকা ঝালাই দাও।"
+      },
+      {
+        id: 6, title: "ডাঁটি ফিটিং ও ফাইনাল Level-1 চেক", mode: "3D Final Raw", minutes: 60, image: "assets/step6.jpg",
+        desc: "টপসের পেছনে ডাঁটি ও পুশ/স্ক্রু ফিট করো। পুরো মেইন মডেলটি ছবির সাথে মিলিয়ে দেখো। (ছিলা ও পালিশ Level-2)।",
+        cutShape: "সোজা রড/তার (ডাঁটি) — মাপমতো সমতলভাবে কাটা",
+        filePoint: "ডাঁটির গোড়া সমতল ও মাথার প্রান্ত হালকা গোল করে মসৃণ করো",
+        joinPoint: "টপসের পেছনের ঠিক কেন্দ্রবিন্দুতে ডাঁটি ৯০° খাড়া রেখে ঝালাই দাও",
+        layerOrder: "টপসের পেছনের বেস পাত → ৯০° সোজা ডাঁটি তার → পুশ/স্ক্রু ক্যাপ",
+        errorProofCheck: "ফ্রন্ট ছবিটির পাশে ধরে ডিজাইন ও মাপ ৯৯%+ মিলছে কি না যাচাই করো",
+        tip: "ডাঁটি সোজা কেন্দ্রে না হলে কানে ঠিকমতো বসবে না।",
+        checkpoint: { id: "cp2", label: "চূড়ান্ত ওজন চেকপয়েন্ট ২ (Level-1 সম্পন্ন)", ratio: 1.00, note: "টার্গেট ওজনের ±২–৩% এর মধ্যে রাখো।" }
+      }
+    ]
+  };
+
+  const DEMO_MODEL_EN = {
+    name: "Bengali Gold Jhumka (Demo)",
+    sourceLabel: "Front-View Demo (3D Blueprint)",
+    parts: ["Sheet (0.4mm)", "Wire (0.6mm / 0.3mm)", "Top Stud (Dome + Bezel)", "Center Link Ring", "Bell Dome Shell", "3 Filigree Rings", "12 Ghungroo Drops & Loops", "Post & Push Back"],
+    masterBlueprint: {
+      dimensions: "Total Height: ~38 mm • Stud Dia: ~12 mm • Bell Bottom Dia: ~15 mm",
+      profileDepth: "Inferred Side Depth: 360° symmetric conical bell, 2.5 mm domed stud top",
+      wallThickness: "Sheet: 0.40 mm • Frame Wire: 0.60 mm • Detail/Bead Wire: 0.30 mm",
+      backStructure: "Flat stud backplate, 90° centered post & screw push-back, hollow bell interior"
+    },
+    steps: [
+      {
+        id: 1, title: "Gold Sheet & Wire Forming", mode: "3D Blueprint", minutes: 75, image: "assets/step1.jpg",
+        desc: "Roll melted gold into a 0.4 mm flat sheet. Draw straight 0.6 mm and 0.3 mm round wires and keep separate.",
+        cutShape: "Rectangular strips (sheet) + straight round wires",
+        filePoint: "Lightly file sharp burrs along the freshly cut sheet edges",
+        joinPoint: "No soldering in this step — rolling and cutting only",
+        layerOrder: "Base: 0.4 mm sheet • Keep ready: 0.6 mm frame wire & 0.3 mm detail wire",
+        errorProofCheck: "Measure all 4 corners with calipers to confirm even 0.4 mm thickness",
+        tip: "Uneven sheet thickness can push final weight 2–3% off target."
+      },
+      {
+        id: 2, title: "Upper Stud Top (Dome & Bezel)", mode: "3D Model", minutes: 110, image: "assets/step2.jpg",
+        desc: "Cut a circular dome cap from sheet and shape an inner bezel and beaded border frame from wire.",
+        cutShape: "Round (Circle) dome sheet • Circular border wire ring",
+        filePoint: "File the bottom rim of the dome flat on a level surface so it sits flush",
+        joinPoint: "Tack-solder the inner border ring at 4 points around the dome rim, then flow solder fully",
+        layerOrder: "Bottom: 0.6 mm base ring → Middle: 0.4 mm dome sheet → Top: 0.3 mm beaded wire",
+        errorProofCheck: "Place dome on a flat plate and verify zero wobble all around",
+        tip: "Match outer diameter accurately to the reference photo."
+      },
+      {
+        id: 3, title: "Bell Dome Shell & Filigree Rings", mode: "3D Exploded", minutes: 145, image: "assets/step3.jpg",
+        desc: "Form the hollow bell shell using the jhumka die and prepare 3 concentric filigree border rings.",
+        cutShape: "Half-circle / Crescent sheet rolled into a conical bell",
+        filePoint: "Smooth both the bottom rim and the top apex hole edge",
+        joinPoint: "Close-solder each ring seam cleanly before slipping onto the bell",
+        layerOrder: "Inside: hollow 0.4 mm bell shell → Outside: 3 rings (0.3/0.6 mm) top to bottom",
+        errorProofCheck: "Stand both bells side by side to verify identical height and diameter",
+        tip: "Both earrings must share identical bell height.",
+        checkpoint: { id: "cp1", label: "Weight Checkpoint 1 (After Steps 1–3)", ratio: 0.62, note: "Should be ~62% of total target weight." }
+      },
+      {
+        id: 4, title: "Fringe Drops, Ghungroo & Jump Rings", mode: "3D Parts", minutes: 90, image: "assets/step4.jpg",
+        desc: "Prepare 12 matching gold teardrop/ball fringe drops and equal-sized jump rings (koda loops).",
+        cutShape: "Small round balls/teardrops + coiled spring cut into jump rings",
+        filePoint: "File both cut ends of each jump ring flat so seams close tightly",
+        joinPoint: "Solder one small loop securely onto the top of each fringe drop",
+        layerOrder: "Bottom: ghungroo drop ball → Directly above: 0.3 mm round loop ring",
+        errorProofCheck: "Line up all 12 drops side by side to confirm uniform size",
+        tip: "Unequal drops will make the jhumka tilt."
+      },
+      {
+        id: 5, title: "Full Assembly & Soldering", mode: "3D Assembly", minutes: 120, image: "assets/step5.jpg",
+        desc: "Link the stud top to the bell apex, solder the 3 rings onto the bell, and attach all 12 fringe drops.",
+        cutShape: "No new cutting — assemble previously formed parts only",
+        filePoint: "Lightly clean/file every contact surface before soldering",
+        joinPoint: "1) Stud+link ring  2) Bell apex+link ring  3) Bell+3 rings  4) Bottom rim+12 drops",
+        layerOrder: "Top stud → center link → hollow bell (inner) + 3 rings (outer) → 12 bottom drops",
+        errorProofCheck: "Gently shake to confirm no loose ring or drop; check straight hang",
+        tip: "Use minimal solder to avoid adding extra weight."
+      },
+      {
+        id: 6, title: "Post Fitting & Final Level-1 Check", mode: "3D Final Raw", minutes: 60, image: "assets/step6.jpg",
+        desc: "Solder the ear post and fit the push-back screw. Compare raw model against reference photo (Level-2 polish separate).",
+        cutShape: "Straight rod/wire post cut squarely to length",
+        filePoint: "Flatten post base and round the tip slightly for comfort",
+        joinPoint: "Solder post at exact center of the stud back at a strict 90° angle",
+        layerOrder: "Stud backplate → 90° straight post wire → screw push-back cap",
+        errorProofCheck: "Hold beside front photo to verify 99%+ design & proportion match",
+        tip: "Off-center posts prevent the earring from sitting flat.",
+        checkpoint: { id: "cp2", label: "Final Weight Checkpoint 2 (Level-1 Complete)", ratio: 1.00, note: "Keep within ±2–3% of target weight." }
+      }
+    ]
+  };
+
+  const I18N = {
+    bn: {
+      brandTitle: "স্বর্ণশিল্পী AI",
+      brandSub: "Level-1 থ্রিডি ব্লুপ্রিন্ট ও মডেল স্টক",
+      homeTitle: "🏠 নতুন অর্নামেন্ট আপলোড করুন",
+      datePrefix: "📅 তারিখ: ",
+      lblNewName: "গহনার নাম (আবশ্যিক — এটি স্টকে সংরক্ষিত হবে) *",
+      namePh: "যেমন: ময়ূর ঝুমকো / ফুলের আংটি / সীতাহার লকেট",
+      lblUploadFile: "ফাইল থেকে নিন",
+      lblUploadFileSub: "গ্যালারি / স্ক্রিনশট",
+      lblUploadCam: "ডাইরেক্ট ক্যামেরা",
+      lblUploadCamSub: "এখনই ছবি তুলুন",
+      previewTitle: "✅ মূল ফ্রন্ট ছবি নির্বাচিত",
+      previewSub: "একক ছবি থেকেই মাস্টার ৩ডি ব্লুপ্রিন্ট তৈরি হবে",
+      btnRemovePhoto: "বাদ দিন",
+      lblImgType: "ছবির ধরন",
+      optPhoto: "আসল গহনার ছবি (ফ্রন্ট ভিউ)",
+      optSketch: "হাতে আঁকা ডিজাইন/স্কেচ",
+      optShot: "ভিডিও বা ক্যাটালগ স্ক্রিনশট",
+      lblAutoDate: "তারিখ (অটোমেটিক)",
+      lblTargetW: "টার্গেট ওজন (গ্রাম)",
+      lblTol: "ওজন সহনশীলতা (±%)",
+      btnCreate: "✨ থ্রিডি ব্লুপ্রিন্ট তৈরি ও স্টকে সেভ করুন",
+      homeTip: "<strong>ℹ️ মনে রাখবেন:</strong> আপনি চাইলে দিনে ৩–৪টি আলাদা গহনার ছবি আপলোড করতে পারেন। প্রতিটি মডেল <strong>“মডেল স্টক”</strong> ট্যাবে নাম ও তারিখসহ স্বয়ংক্রিয়ভাবে জমা থাকবে। স্টকের যেকোনো কার্ডে <strong>লং-প্রেস (চেপে ধরে)</strong> করলে ডিলিট করার অপশন পাবেন।",
+      stockTitle: "📦 মডেল স্টক (সংরক্ষিত ব্লুপ্রিন্টসমূহ)",
+      stockSub: "ব্লুপ্রিন্ট দেখতে কার্ডে ট্যাপ করুন • ডিলিট করতে কার্ডটি <strong>১ সেকেন্ড চেপে ধরে রাখুন (Long Press)</strong>",
+      stockEmpty: "স্টকে এখনো কোনো মডেল নেই। “হোম” থেকে ছবি আপলোড করে নতুন মডেল তৈরি করুন।",
+      tapHint: "ট্যাপ করুন → ব্লুপ্রিন্ট",
+      holdHint: "চেপে ধরুন → ডিলিট",
+      modelsSuffix: "টি মডেল",
+      stepsSuffix: " ধাপ",
+      btnBackStock: "← স্টকে ফিরে যান",
+      btnSharePdf: "📤 শেয়ার / PDF",
+      btnPrint: "🖨️ প্রিন্ট",
+      lblKpiHours: "মোট কাজের সময় (Level-1)",
+      lblKpiWeight: "টার্গেট ওজন সীমা",
+      lblKpiDaily: "কারিগরের দৈনিক নিট সময়",
+      lblKpiProg: "অগ্রগতি",
+      lblProgBar: "Level-1 মেইন মডেল অগ্রগতি (সোনা গলানো ও ছিলা/পালিশ বাদে)",
+      lblMasterBpTitle: "🧭 ধাপ ০: মাস্টার ৩ডি ব্লুপ্রিন্ট ও অনুমিত গঠন",
+      bpDims: "📏 আনুমানিক ৩ডি মাপ",
+      bpDepth: "🧊 সাইড ও ৩ডি গভীরতা",
+      bpThick: "📐 পাত ও তারের পুরুত্ব",
+      bpBack: "🔄 পেছনের অদৃশ্য গঠন",
+      stepPrefix: "ধাপ ",
+      minSuffix: " মিনিট",
+      hrSuffix: " ঘণ্টা",
+      dayPrefix: "আনুমানিক ",
+      daySuffix: " দিন",
+      gmSuffix: " গ্রাম",
+      limitLabel: "সীমা",
+      cpSuffix: "টি ওজন চেকপয়েন্ট",
+      specCut: "✂️ কাটিং শেপ:",
+      specFile: "🪚 ঘষার জায়গা:",
+      specJoin: "🔥 জয়েন/ঝালাই:",
+      specLayer: "📚 তার/পাত লেয়ার:",
+      specCheck: "✅ ভুল-রোধ চেক:",
+      tipPrefix: "💡 সতর্কতা: ",
+      btnDone: "✅ সম্পন্ন হয়েছে",
+      btnMarkDone: "⬜ সম্পন্ন মার্ক করুন",
+      btnZoom: "🔍 বড় ছবি",
+      expLabel: "প্রত্যাশিত:",
+      wtPlaceholder: "ওজন (g)",
+      wtMeasure: "মাপ দিন",
+      wtOk: "✅ ঠিক",
+      wtWarn: "⚠️ সতর্ক",
+      wtOver: "❌ বাইরে",
+      shareTitle: "📲 কানেক্ট ফ্রম ফোন ও শেয়ার",
+      shareDesc: "এই অ্যাপটি এক ফোন থেকে অন্য ফোনে শেয়ার করতে অথবা স্টকের সব মডেল একসাথে ব্যাকআপ/ট্রান্সফার করতে নিচের অপশনগুলো ব্যবহার করুন।",
+      btnShareApp: "📤 অন্য ফোনে অ্যাপ শেয়ার করুন",
+      btnCopyLink: "📋 লিংক কপি করুন",
+      btnExportBackup: "💾 স্টক ব্যাকআপ ডাউনলোড (JSON)",
+      btnImportBackup: "📥 অন্য ফোন থেকে স্টক আনুন",
+      qrTitle: "📷 QR / বারকোড স্ক্যান করে অন্য ফোনে খুলুন",
+      qrDesc: "অন্য ফোনের ক্যামেরা দিয়ে এই কোডটি স্ক্যান করলেই সরাসরি অ্যাপের লিংক খুলে যাবে।",
+      settingsTitle: "⚙️ কারিগরের কাজের সময় ও AI সেটিংস",
+      lblMStart: "সকালের শিফট শুরু",
+      lblMEnd: "দুপুরের বিরতি শুরু",
+      lblEStart: "বিকেলের শিফট শুরু",
+      lblEEnd: "রাতের ছুটি",
+      lblBreak: "চা/ব্রেক টাইম (মিনিট)",
+      lblApiKey: "Gemini API Key (নতুন ছবির লাইভ AI প্ল্যানের জন্য)",
+      btnSaveSettings: "✅ সেটিংস সেভ করুন",
+      navHome: "হোম (আপলোড)",
+      navStock: "মডেল স্টক",
+      navShare: "ফোন শেয়ার",
+      btnCloseModal: "বন্ধ করুন",
+      msgNeedName: "⚠️ অনুগ্রহ করে উপরে গহনার নাম লিখুন।",
+      msgNeedPhoto: "⚠️ অনুগ্রহ করে ফাইল থেকে বা ক্যামেরা দিয়ে একটি ছবি দিন।",
+      msgSavedSettings: "✅ সেটিংস সেভ হয়েছে!",
+      msgCopied: "📋 অ্যাপ লিংক কপি হয়েছে!",
+      msgExported: "💾 স্টক ব্যাকআপ ফাইল ডাউনলোড হয়েছে!",
+      msgBadJson: "❌ ফাইলটি সঠিক JSON ব্যাকআপ নয়।",
+      msgDeleteConfirm: (n) => `আপনি কি “${n}” মডেলটি স্টক থেকে ডিলিট করতে চান?`
+    },
+    en: {
+      brandTitle: "SwarnaShilpi AI",
+      brandSub: "Level-1 3D Blueprint & Model Stock",
+      homeTitle: "🏠 Upload New Ornament",
+      datePrefix: "📅 Date: ",
+      lblNewName: "Ornament Name (Required — Saved to Stock) *",
+      namePh: "e.g., Peacock Jhumka / Floral Ring / Necklace",
+      lblUploadFile: "Upload from File",
+      lblUploadFileSub: "Gallery / Screenshot",
+      lblUploadCam: "Direct Camera",
+      lblUploadCamSub: "Take a photo now",
+      previewTitle: "✅ Front Image Selected",
+      previewSub: "Master 3D blueprint will be generated from this image",
+      btnRemovePhoto: "Remove",
+      lblImgType: "Image Type",
+      optPhoto: "Real Ornament Photo (Front View)",
+      optSketch: "Hand-drawn Design / Sketch",
+      optShot: "Video or Catalog Screenshot",
+      lblAutoDate: "Date (Auto)",
+      lblTargetW: "Target Weight (grams)",
+      lblTol: "Weight Tolerance (±%)",
+      btnCreate: "✨ Generate 3D Blueprint & Save to Stock",
+      homeTip: "<strong>ℹ️ Tip:</strong> Upload 3–4 different ornaments per day. Every model saves automatically in <strong>Model Stock</strong> with its name and date. <strong>Long-press</strong> any stock card to delete it.",
+      stockTitle: "📦 Model Stock (Saved Blueprints)",
+      stockSub: "Tap a card to view its blueprint • <strong>Long-press 1s</strong> to delete",
+      stockEmpty: "No models saved yet. Go to Home to upload an ornament.",
+      tapHint: "Tap → Blueprint",
+      holdHint: "Long-press → Delete",
+      modelsSuffix: " models",
+      stepsSuffix: " steps",
+      btnBackStock: "← Back to Stock",
+      btnSharePdf: "📤 Share / PDF",
+      btnPrint: "🖨️ Print",
+      lblKpiHours: "Total Work Time (Level-1)",
+      lblKpiWeight: "Target Weight Range",
+      lblKpiDaily: "Daily Net Shift Time",
+      lblKpiProg: "Progress",
+      lblProgBar: "Level-1 Main Model Progress (Excludes melting & polishing)",
+      lblMasterBpTitle: "🧭 Stage 0: Master 3D Blueprint & Inferred Structure",
+      bpDims: "📏 Estimated 3D Size",
+      bpDepth: "🧊 Side & 3D Depth",
+      bpThick: "📐 Sheet & Wire Thickness",
+      bpBack: "🔄 Hidden Back Structure",
+      stepPrefix: "Step ",
+      minSuffix: " min",
+      hrSuffix: " hrs",
+      dayPrefix: "Est. ",
+      daySuffix: " days",
+      gmSuffix: " g",
+      limitLabel: "Range",
+      cpSuffix: " checkpoints",
+      specCut: "✂️ Cut Shape:",
+      specFile: "🪚 File Area:",
+      specJoin: "🔥 Join/Solder:",
+      specLayer: "📚 Layer Order:",
+      specCheck: "✅ Error-Proof:",
+      tipPrefix: "💡 Tip: ",
+      btnDone: "✅ Completed",
+      btnMarkDone: "⬜ Mark Done",
+      btnZoom: "🔍 Zoom",
+      expLabel: "Expected:",
+      wtPlaceholder: "Weight (g)",
+      wtMeasure: "Enter wt",
+      wtOk: "✅ OK",
+      wtWarn: "⚠️ Slight off",
+      wtOver: "❌ Out",
+      shareTitle: "📲 Connect from Phone & Share",
+      shareDesc: "Share this app link with another phone or export/import your full Model Stock backup JSON.",
+      btnShareApp: "📤 Share App to Another Phone",
+      btnCopyLink: "📋 Copy Link",
+      btnExportBackup: "💾 Download Stock Backup (JSON)",
+      btnImportBackup: "📥 Import Stock Backup",
+      qrTitle: "📷 Scan QR / Barcode on Another Phone",
+      qrDesc: "Point any phone camera at this QR code to open the app link instantly.",
+      settingsTitle: "⚙️ Craftsman Shift & AI Settings",
+      lblMStart: "Morning Shift Start",
+      lblMEnd: "Lunch Break Start",
+      lblEStart: "Evening Shift Start",
+      lblEEnd: "Closing Time",
+      lblBreak: "Tea/Break Time (min)",
+      lblApiKey: "Gemini API Key (for live AI plans from new photos)",
+      btnSaveSettings: "✅ Save Settings",
+      navHome: "Home (Upload)",
+      navStock: "Model Stock",
+      navShare: "Phone Share",
+      btnCloseModal: "Close",
+      msgNeedName: "⚠️ Please enter an ornament name first.",
+      msgNeedPhoto: "⚠️ Please upload a photo from file or camera.",
+      msgSavedSettings: "✅ Settings saved!",
+      msgCopied: "📋 App link copied!",
+      msgExported: "💾 Stock backup JSON downloaded!",
+      msgBadJson: "❌ Invalid JSON backup file.",
+      msgDeleteConfirm: (n) => `Delete “${n}” from Model Stock?`
+    }
+  };
+
+  let stockModels = [];
+  let activeModelId = null;
+  let currentTab = "home";
+  let newFrontDataUrl = null;
+  let pressTimer = null;
+  let longPressed = false;
+  let shiftSettings = { mStart: "09:30", mEnd: "14:00", eStart: "17:00", eEnd: "21:00", breakMins: 35 };
+  let currentLang = localStorage.getItem("swarna_lang") || "bn";
+
+  function bnNum(n) { return String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); }
+  function fmtNum(n) { return currentLang === "en" ? String(n) : bnNum(n); }
+  function fmtDate(iso) {
+    const d = iso ? new Date(iso + "T00:00:00") : new Date();
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    const str = `${dd}/${mm}/${yyyy}`;
+    return currentLang === "en" ? str : bnNum(str);
+  }
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function getLocalizedModel(m) {
+    if (m.isDemo && currentLang === "en") {
+      return { ...m, ...DEMO_MODEL_EN, doneSteps: m.doneSteps || {}, measuredWeights: m.measuredWeights || {} };
+    }
+    return m;
+  }
+
+  function loadAllStorage() {
+    try {
+      const savedStock = JSON.parse(localStorage.getItem("swarna_stock_v3") || "null");
+      stockModels = Array.isArray(savedStock) && savedStock.length ? savedStock : [{ ...JSON.parse(JSON.stringify(DEMO_MODEL_BN)), doneSteps: {}, measuredWeights: {} }];
+      const s = JSON.parse(localStorage.getItem("swarna_settings") || "null");
+      if (s) shiftSettings = { ...shiftSettings, ...s };
+      document.getElementById("mStart").value = shiftSettings.mStart;
+      document.getElementById("mEnd").value = shiftSettings.mEnd;
+      document.getElementById("eStart").value = shiftSettings.eStart;
+      document.getElementById("eEnd").value = shiftSettings.eEnd;
+      document.getElementById("breakMins").value = shiftSettings.breakMins;
+      document.getElementById("geminiKey").value = localStorage.getItem("swarna_gemini_key") || "";
+    } catch (e) {
+      stockModels = [{ ...JSON.parse(JSON.stringify(DEMO_MODEL_BN)), doneSteps: {}, measuredWeights: {} }];
+    }
+  }
+
+  function saveStock() {
+    localStorage.setItem("swarna_stock_v3", JSON.stringify(stockModels));
+    updateStockBadge();
+  }
+
+  function updateStockBadge() {
+    const t = I18N[currentLang];
+    document.getElementById("stockCountBadge").textContent = stockModels.length;
+    document.getElementById("stockTotalBadge").textContent = `${fmtNum(stockModels.length)}${t.modelsSuffix}`;
+  }
+
+  function setLang(lang) {
+    currentLang = lang === "en" ? "en" : "bn";
+    localStorage.setItem("swarna_lang", currentLang);
+    document.documentElement.lang = currentLang;
+    const t = I18N[currentLang];
+
+    document.getElementById("langToggleBn").classList.toggle("btn-primary", currentLang === "bn");
+    document.getElementById("langToggleEn").classList.toggle("btn-primary", currentLang === "en");
+
+    document.getElementById("brandTitle").textContent = t.brandTitle;
+    document.getElementById("brandSub").textContent = t.brandSub;
+    document.getElementById("homeTitle").textContent = t.homeTitle;
+    document.getElementById("lblNewName").textContent = t.lblNewName;
+    document.getElementById("newName").placeholder = t.namePh;
+    document.getElementById("lblUploadFile").textContent = t.lblUploadFile;
+    document.getElementById("lblUploadFileSub").textContent = t.lblUploadFileSub;
+    document.getElementById("lblUploadCam").textContent = t.lblUploadCam;
+    document.getElementById("lblUploadCamSub").textContent = t.lblUploadCamSub;
+    document.getElementById("previewTitle").textContent = t.previewTitle;
+    document.getElementById("previewSub").textContent = t.previewSub;
+    document.getElementById("btnRemovePhoto").textContent = t.btnRemovePhoto;
+    document.getElementById("lblImgType").textContent = t.lblImgType;
+    document.getElementById("optPhoto").textContent = t.optPhoto;
+    document.getElementById("optSketch").textContent = t.optSketch;
+    document.getElementById("optShot").textContent = t.optShot;
+    document.getElementById("lblAutoDate").textContent = t.lblAutoDate;
+    document.getElementById("lblTargetW").textContent = t.lblTargetW;
+    document.getElementById("lblTol").textContent = t.lblTol;
+    document.getElementById("btnCreateModel").textContent = t.btnCreate;
+    document.getElementById("homeTipBox").innerHTML = t.homeTip;
+
+    const todayStr = fmtDate(todayIso());
+    document.getElementById("newDate").value = todayStr;
+    document.getElementById("autoDateBadge").textContent = t.datePrefix + todayStr;
+
+    document.getElementById("stockTitle").textContent = t.stockTitle;
+    document.getElementById("stockSub").innerHTML = t.stockSub;
+    document.getElementById("btnBackStock").textContent = t.btnBackStock;
+    document.getElementById("btnSharePdf").textContent = t.btnSharePdf;
+    document.getElementById("btnPrint").textContent = t.btnPrint;
+    document.getElementById("lblKpiHours").textContent = t.lblKpiHours;
+    document.getElementById("lblKpiWeight").textContent = t.lblKpiWeight;
+    document.getElementById("lblKpiDaily").textContent = t.lblKpiDaily;
+    document.getElementById("lblKpiProg").textContent = t.lblKpiProg;
+    document.getElementById("lblProgBar").textContent = t.lblProgBar;
+    document.getElementById("lblMasterBpTitle").textContent = t.lblMasterBpTitle;
+
+    document.getElementById("shareTitle").textContent = t.shareTitle;
+    document.getElementById("shareDesc").textContent = t.shareDesc;
+    document.getElementById("btnShareApp").textContent = t.btnShareApp;
+    document.getElementById("btnCopyLink").textContent = t.btnCopyLink;
+    document.getElementById("btnExportBackup").textContent = t.btnExportBackup;
+    document.getElementById("btnImportBackup").textContent = t.btnImportBackup;
+    document.getElementById("qrTitle").textContent = t.qrTitle;
+    document.getElementById("qrDesc").textContent = t.qrDesc;
+    document.getElementById("settingsTitle").textContent = t.settingsTitle;
+    document.getElementById("lblMStart").textContent = t.lblMStart;
+    document.getElementById("lblMEnd").textContent = t.lblMEnd;
+    document.getElementById("lblEStart").textContent = t.lblEStart;
+    document.getElementById("lblEEnd").textContent = t.lblEEnd;
+    document.getElementById("lblBreak").textContent = t.lblBreak;
+    document.getElementById("lblApiKey").textContent = t.lblApiKey;
+    document.getElementById("btnSaveSettings").textContent = t.btnSaveSettings;
+
+    document.getElementById("navHomeLbl").textContent = t.navHome;
+    document.getElementById("navStockLbl").textContent = t.navStock;
+    document.getElementById("navShareLbl").textContent = t.navShare;
+    document.getElementById("btnCloseModal").textContent = t.btnCloseModal;
+
+    updateStockBadge();
+    if (currentTab === "stock") renderStockGrid();
+    if (currentTab === "detail") renderDetail();
+  }
+
+  function saveSettings() {
+    shiftSettings = {
+      mStart: document.getElementById("mStart").value || "09:30",
+      mEnd: document.getElementById("mEnd").value || "14:00",
+      eStart: document.getElementById("eStart").value || "17:00",
+      eEnd: document.getElementById("eEnd").value || "21:00",
+      breakMins: parseInt(document.getElementById("breakMins").value || "35", 10)
+    };
+    localStorage.setItem("swarna_settings", JSON.stringify(shiftSettings));
+    const key = document.getElementById("geminiKey").value.trim();
+    if (key) localStorage.setItem("swarna_gemini_key", key);
+    else localStorage.removeItem("swarna_gemini_key");
+    showShareMsg(I18N[currentLang].msgSavedSettings);
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    if (tab === "home") {
+      document.getElementById("viewHome").classList.add("active");
+      document.getElementById("navHome").classList.add("active");
+    } else if (tab === "stock") {
+      renderStockGrid();
+      document.getElementById("viewStock").classList.add("active");
+      document.getElementById("navStock").classList.add("active");
+    } else if (tab === "share") {
+      document.getElementById("viewShare").classList.add("active");
+      document.getElementById("navShare").classList.add("active");
+    } else if (tab === "detail") {
+      document.getElementById("viewDetail").classList.add("active");
+      document.getElementById("navStock").classList.add("active");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleNewPhoto(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      newFrontDataUrl = ev.target.result;
+      document.getElementById("frontPreviewImg").src = newFrontDataUrl;
+      document.getElementById("frontPreviewStrip").classList.add("show");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearNewPhoto() {
+    newFrontDataUrl = null;
+    document.getElementById("frontPreviewImg").src = "";
+    document.getElementById("frontPreviewStrip").classList.remove("show");
+  }
+
+  async function createModelFromHome() {
+    const t = I18N[currentLang];
+    const status = document.getElementById("createStatus");
+    const name = document.getElementById("newName").value.trim();
+    const targetWeight = parseFloat(document.getElementById("newTargetWeight").value) || 10;
+    const tolerance = parseFloat(document.getElementById("newTolerance").value) || 3;
+    const imgType = document.getElementById("newImageType").value;
+    const dateIso = todayIso();
+
+    if (!name) { status.style.display = "block"; status.style.color = "#fcd34d"; status.textContent = t.msgNeedName; return; }
+    if (!newFrontDataUrl) { status.style.display = "block"; status.style.color = "#fcd34d"; status.textContent = t.msgNeedPhoto; return; }
+
+    const apiKey = localStorage.getItem("swarna_gemini_key") || "";
+    const outLang = currentLang === "en" ? "English" : "Bengali";
+    let newModel;
+
+    if (apiKey) {
+      status.style.display = "block";
+      status.style.color = "#7dd3fc";
+      status.textContent = currentLang === "en" ? "⏳ AI is generating your 3D blueprint plan..." : "⏳ AI ছবি বিশ্লেষণ করে মাস্টার ৩ডি ব্লুপ্রিন্ট তৈরি করছে...";
+      try {
+        const base64 = newFrontDataUrl.split(",")[1];
+        const prompt = `You are a master goldsmith and 3D jewelry CAD engineer. Analyze the uploaded single ${imgType} front-view image (no side view — infer 3D depth, side profile, hidden back structure, wall thickness, and symmetry). Target weight: ${targetWeight}g (±${tolerance}%). Write EVERY text field in ${outLang}. First create "masterBlueprint", then 5–6 Level-1 ONLY steps (exclude melting at start and Level-2 polishing/chasing). Put weight checkpoints ONLY every 3 steps. Include cutShape, filePoint, joinPoint, layerOrder, errorProofCheck for every step. Strict JSON: {"parts":["string"],"masterBlueprint":{"dimensions":"string","profileDepth":"string","wallThickness":"string","backStructure":"string"},"steps":[{"id":1,"title":"string","mode":"3D Blueprint","minutes":60,"desc":"string","cutShape":"string","filePoint":"string","joinPoint":"string","layerOrder":"string","errorProofCheck":"string","tip":"string","checkpoint":{"id":"cp1","label":"string","ratio":0.6,"note":"string"}|null}]}`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: base64 } }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        const json = await res.json();
+        const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error("Empty AI response");
+        const parsed = JSON.parse(text);
+        newModel = {
+          id: "model-" + Date.now(), isDemo: false, name, dateIso,
+          sourceLabel: currentLang === "en" ? "AI 3D Blueprint" : "AI ৩ডি ব্লুপ্রিন্ট",
+          thumbnail: newFrontDataUrl, targetWeight, tolerance,
+          parts: parsed.parts || [], masterBlueprint: parsed.masterBlueprint,
+          doneSteps: {}, measuredWeights: {},
+          steps: (parsed.steps || []).map((s, i) => ({ ...s, image: `assets/step${Math.min(6, i + 1)}.jpg` }))
+        };
+      } catch (err) {
+        status.style.color = "#fca5a5";
+        status.textContent = currentLang === "en" ? "❌ AI error. Check API key or network." : "❌ AI বিশ্লেষণে সমস্যা হয়েছে। API Key বা নেট চেক করুন।";
+        return;
+      }
+    } else {
+      const base = JSON.parse(JSON.stringify(currentLang === "en" ? { ...DEMO_MODEL_BN, ...DEMO_MODEL_EN } : DEMO_MODEL_BN));
+      newModel = {
+        ...base, id: "model-" + Date.now(), isDemo: false, name, dateIso,
+        sourceLabel: currentLang === "en" ? "Offline Template" : "অফলাইন টেমপ্লেট",
+        thumbnail: newFrontDataUrl, targetWeight, tolerance, doneSteps: {}, measuredWeights: {}
+      };
+    }
+
+    stockModels.unshift(newModel);
+    saveStock();
+    document.getElementById("newName").value = "";
+    clearNewPhoto();
+    openModel(newModel.id);
+  }
+
+  function renderStockGrid() {
+    const t = I18N[currentLang];
+    const grid = document.getElementById("stockGrid");
+    if (!stockModels.length) {
+      grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">${t.stockEmpty}</div>`;
+      return;
+    }
+    grid.innerHTML = stockModels.map(raw => {
+      const m = getLocalizedModel(raw);
+      const done = (m.steps || []).filter(s => m.doneSteps && m.doneSteps[s.id]).length;
+      const total = (m.steps || []).length;
+      return `
+        <div class="stock-card"
+             onpointerdown="startLongPress(event, '${m.id}')"
+             onpointerup="cancelLongPress()"
+             onpointerleave="cancelLongPress()"
+             oncontextmenu="return false;"
+             onclick="handleStockClick('${m.id}')">
+          <div class="stock-thumb">
+            <img src="${m.thumbnail || 'assets/step6.jpg'}" alt="${m.name}" />
+            <span class="stock-date-pill">📅 ${fmtDate(m.dateIso)}</span>
+          </div>
+          <div class="stock-body">
+            <h3>${m.name}</h3>
+            <div class="stock-meta">
+              <span class="badge badge-gold">⚖️ ${Number(m.targetWeight).toFixed(2)}g (±${m.tolerance}%)</span>
+              <span class="badge badge-cyan">${fmtNum(done)}/${fmtNum(total)}${t.stepsSuffix}</span>
+            </div>
+          </div>
+          <div class="stock-hint">
+            <span>${t.tapHint}</span>
+            <span>${t.holdHint}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function startLongPress(e, id) {
+    longPressed = false;
+    const card = e.currentTarget;
+    card.classList.add("pressing");
+    pressTimer = setTimeout(() => {
+      longPressed = true;
+      card.classList.remove("pressing");
+      const raw = stockModels.find(x => x.id === id);
+      const m = raw ? getLocalizedModel(raw) : null;
+      if (m && confirm(I18N[currentLang].msgDeleteConfirm(m.name))) {
+        stockModels = stockModels.filter(x => x.id !== id);
+        saveStock();
+        renderStockGrid();
+      }
+    }, 650);
+  }
+  function cancelLongPress() {
+    clearTimeout(pressTimer);
+    document.querySelectorAll(".stock-card.pressing").forEach(el => el.classList.remove("pressing"));
+  }
+  function handleStockClick(id) {
+    if (longPressed) { longPressed = false; return; }
+    openModel(id);
+  }
+
+  function getActiveRawModel() { return stockModels.find(m => m.id === activeModelId) || stockModels[0]; }
+  function openModel(id) {
+    activeModelId = id;
+    renderDetail();
+    switchTab("detail");
+  }
+
+  function parseTimeMins(t) { const [h, m] = t.split(":").map(Number); return h * 60 + m; }
+  function getDailyNetMinutes() {
+    const m = Math.max(0, parseTimeMins(shiftSettings.mEnd) - parseTimeMins(shiftSettings.mStart));
+    const e = Math.max(0, parseTimeMins(shiftSettings.eEnd) - parseTimeMins(shiftSettings.eStart));
+    return Math.max(60, m + e - (shiftSettings.breakMins || 0));
+  }
+
+  function renderDetail() {
+    const t = I18N[currentLang];
+    const raw = getActiveRawModel();
+    if (!raw) return;
+    const m = getLocalizedModel(raw);
+
+    document.getElementById("detailTitle").textContent = `📐 ${m.name}`;
+    document.getElementById("detailDateBadge").textContent = `📅 ${fmtDate(m.dateIso)}`;
+    document.getElementById("bpSourceBadge").textContent = m.sourceLabel || "";
+
+    const totalMins = (m.steps || []).reduce((a, b) => a + (b.minutes || 0), 0);
+    const dailyNet = getDailyNetMinutes();
+    document.getElementById("kpiTotalHours").textContent = `${fmtNum((totalMins / 60).toFixed(1))}${t.hrSuffix}`;
+    document.getElementById("kpiDays").textContent = `${t.dayPrefix}${fmtNum((totalMins / dailyNet).toFixed(1))}${t.daySuffix}`;
+    document.getElementById("kpiDailyNet").textContent = `${fmtNum((dailyNet / 60).toFixed(1))}${t.hrSuffix}`;
+    document.getElementById("kpiShiftText").textContent = `${shiftSettings.mStart}–${shiftSettings.mEnd}, ${shiftSettings.eStart}–${shiftSettings.eEnd}`;
+
+    const low = m.targetWeight * (1 - m.tolerance / 100);
+    const high = m.targetWeight * (1 + m.tolerance / 100);
+    document.getElementById("kpiTargetWeight").textContent = `${Number(m.targetWeight).toFixed(2)}${t.gmSuffix}`;
+    document.getElementById("kpiWeightRange").textContent = `${t.limitLabel} (±${fmtNum(m.tolerance)}%): ${low.toFixed(2)}–${high.toFixed(2)}g`;
+
+    const doneCount = (m.steps || []).filter(s => raw.doneSteps?.[s.id]).length;
+    const totalSteps = (m.steps || []).length;
+    const pct = totalSteps ? Math.round((doneCount / totalSteps) * 100) : 0;
+    document.getElementById("kpiProgress").textContent = `${fmtNum(doneCount)} / ${fmtNum(totalSteps)}`;
+    document.getElementById("kpiCheckpoints").textContent = `${fmtNum((m.steps || []).filter(s => s.checkpoint).length)}${t.cpSuffix}`;
+    document.getElementById("progressPct").textContent = `${fmtNum(pct)}%`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
+
+    document.getElementById("partChipList").innerHTML = (m.parts || []).map(p => `<span class="badge badge-gold">• ${p}</span>`).join("");
+
+    const bp = m.masterBlueprint || {};
+    document.getElementById("masterBlueprintBody").innerHTML = `
+      <div style="background:rgba(11,18,32,0.65); border:1px solid var(--border); border-radius:10px; padding:9px;">
+        <div style="color:var(--gold-soft); font-weight:700;">${t.bpDims}</div><div>${bp.dimensions || "—"}</div>
+      </div>
+      <div style="background:rgba(11,18,32,0.65); border:1px solid var(--border); border-radius:10px; padding:9px;">
+        <div style="color:var(--gold-soft); font-weight:700;">${t.bpDepth}</div><div>${bp.profileDepth || "—"}</div>
+      </div>
+      <div style="background:rgba(11,18,32,0.65); border:1px solid var(--border); border-radius:10px; padding:9px;">
+        <div style="color:var(--gold-soft); font-weight:700;">${t.bpThick}</div><div>${bp.wallThickness || "—"}</div>
+      </div>
+      <div style="background:rgba(11,18,32,0.65); border:1px solid var(--border); border-radius:10px; padding:9px;">
+        <div style="color:var(--gold-soft); font-weight:700;">${t.bpBack}</div><div>${bp.backStructure || "—"}</div>
+      </div>
+    `;
+
+    let html = "";
+    (m.steps || []).forEach((s, i) => {
+      const done = !!(raw.doneSteps && raw.doneSteps[s.id]);
+      const imgSrc = s.image || `assets/step${Math.min(6, i + 1)}.jpg`;
+      html += `
+        <div class="step-card ${done ? "done" : ""}">
+          <div class="step-img-wrap" onclick="zoomImage('${imgSrc}', '${t.stepPrefix}${fmtNum(s.id)}: ${s.title}')">
+            <img src="${imgSrc}" alt="${s.title}" loading="lazy" />
+            <span class="step-num-pill">${t.stepPrefix}${fmtNum(s.id)}</span>
+            <span class="step-mode-pill">${s.mode || "3D Blueprint"}</span>
+          </div>
+          <div class="step-body">
+            <div class="step-head">
+              <h3>${s.title}</h3>
+              <span class="step-time">⏱️ ${fmtNum(s.minutes)}${t.minSuffix}</span>
+            </div>
+            <p style="font-size:13.5px; color:#cbd5e1;">${s.desc}</p>
+            <div class="spec-box">
+              ${s.cutShape ? `<div class="spec-row"><span class="spec-label">${t.specCut}</span><span>${s.cutShape}</span></div>` : ""}
+              ${s.filePoint ? `<div class="spec-row"><span class="spec-label">${t.specFile}</span><span>${s.filePoint}</span></div>` : ""}
+              ${s.joinPoint ? `<div class="spec-row"><span class="spec-label">${t.specJoin}</span><span>${s.joinPoint}</span></div>` : ""}
+              ${s.layerOrder ? `<div class="spec-row"><span class="spec-label">${t.specLayer}</span><span>${s.layerOrder}</span></div>` : ""}
+              ${s.errorProofCheck ? `<div class="spec-row"><span class="spec-label">${t.specCheck}</span><span>${s.errorProofCheck}</span></div>` : ""}
+            </div>
+            <div style="font-size:12px; color:#fcd34d; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.22); padding:6px 9px; border-radius:8px; margin-top:auto;">
+              ${t.tipPrefix}${s.tip || ""}
+            </div>
+          </div>
+          <div class="step-footer no-print">
+            <button class="btn btn-sm ${done ? "btn-success" : ""}" onclick="toggleStepDone(${s.id})">
+              ${done ? t.btnDone : t.btnMarkDone}
+            </button>
+            <button class="btn btn-sm" onclick="zoomImage('${imgSrc}', '${t.stepPrefix}${fmtNum(s.id)}: ${s.title}')">${t.btnZoom}</button>
+          </div>
+        </div>
+      `;
+      if (s.checkpoint) {
+        const cp = s.checkpoint;
+        const val = raw.measuredWeights?.[cp.id] ? raw.measuredWeights[cp.id].toFixed(2) : "";
+        const exp = (m.targetWeight * cp.ratio).toFixed(2);
+        html += `
+          <div class="checkpoint-card">
+            <div>
+              <h4 style="color:var(--gold-soft); font-size:14.5px;">⚖️ ${cp.label}</h4>
+              <p style="font-size:12.5px; color:var(--muted);">${cp.note} • ${t.expLabel} <strong style="color:var(--gold-soft);">${exp}g</strong></p>
+            </div>
+            <div class="checkpoint-controls">
+              <input type="number" step="0.01" placeholder="${t.wtPlaceholder}" value="${val}" oninput="updateModelWeight('${cp.id}', this.value)" />
+              <span id="cp-status-${cp.id}" class="badge badge-gold">${t.wtMeasure}</span>
+            </div>
+          </div>
+        `;
+      }
+    });
+    document.getElementById("stepsGrid").innerHTML = html;
+    (m.steps || []).forEach(s => { if (s.checkpoint) updateWeightBadge(s.checkpoint); });
+  }
+
+  function toggleStepDone(stepId) {
+    const raw = getActiveRawModel();
+    if (!raw) return;
+    raw.doneSteps = raw.doneSteps || {};
+    raw.doneSteps[stepId] = !raw.doneSteps[stepId];
+    saveStock();
+    renderDetail();
+  }
+
+  function updateModelWeight(cpId, val) {
+    const raw = getActiveRawModel();
+    if (!raw) return;
+    raw.measuredWeights = raw.measuredWeights || {};
+    const num = parseFloat(val);
+    if (!isNaN(num) && num > 0) raw.measuredWeights[cpId] = num;
+    else delete raw.measuredWeights[cpId];
+    saveStock();
+    const cp = raw.steps.find(s => s.checkpoint && s.checkpoint.id === cpId)?.checkpoint;
+    if (cp) updateWeightBadge(cp);
+  }
+
+  function updateWeightBadge(cp) {
+    const t = I18N[currentLang];
+    const raw = getActiveRawModel();
+    const el = document.getElementById(`cp-status-${cp.id}`);
+    if (!raw || !el) return;
+    const expected = raw.targetWeight * cp.ratio;
+    const actual = raw.measuredWeights?.[cp.id];
+    if (!actual) { el.className = "badge badge-gold"; el.textContent = `${t.expLabel} ${expected.toFixed(2)}g`; return; }
+    const diff = actual - expected;
+    const pct = expected ? (diff / expected) * 100 : 0;
+    const sign = diff >= 0 ? "+" : "";
+    if (Math.abs(pct) <= raw.tolerance) { el.className = "badge badge-green"; el.textContent = `${t.wtOk} (${sign}${diff.toFixed(2)}g / ${sign}${pct.toFixed(1)}%)`; }
+    else if (Math.abs(pct) <= raw.tolerance + 2) { el.className = "badge badge-amber"; el.textContent = `${t.wtWarn} (${sign}${diff.toFixed(2)}g / ${sign}${pct.toFixed(1)}%)`; }
+    else { el.className = "badge badge-red"; el.textContent = `${t.wtOver} (${sign}${diff.toFixed(2)}g / ${sign}${pct.toFixed(1)}%)`; }
+  }
+
+  async function shareModelPDF() {
+    const raw = getActiveRawModel();
+    if (!raw) return;
+    const m = getLocalizedModel(raw);
+    const summaryText = `${I18N[currentLang].brandTitle} — ${m.name} (${fmtDate(m.dateIso)})\nTarget Weight: ${m.targetWeight}g (±${m.tolerance}%)\n` +
+      m.steps.map(s => `${I18N[currentLang].stepPrefix}${s.id}: ${s.title}`).join("\n");
+    if (navigator.share) {
+      try { await navigator.share({ title: m.name, text: summaryText }); return; } catch (e) {}
+    }
+    window.print();
+  }
+
+  async function shareAppLink() {
+    if (navigator.share) {
+      try { await navigator.share({ title: I18N[currentLang].brandTitle, url: location.href }); return; } catch (e) {}
+    }
+    copyAppLink();
+  }
+
+  function copyAppLink() {
+    navigator.clipboard?.writeText(location.href);
+    showShareMsg(I18N[currentLang].msgCopied);
+  }
+
+  function exportStockBackup() {
+    const blob = new Blob([JSON.stringify(stockModels, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "swarna-stock-backup.json";
+    a.click();
+    showShareMsg(I18N[currentLang].msgExported);
+  }
+
+  function importStockBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (Array.isArray(imported)) {
+          stockModels = imported;
+          saveStock();
+          showShareMsg(`✅ ${fmtNum(imported.length)}${I18N[currentLang].modelsSuffix} imported!`);
+        }
+      } catch (err) {
+        showShareMsg(I18N[currentLang].msgBadJson);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function updateQrCode() {
+    const urlInput = document.getElementById("qrUrlInput");
+    const targetUrl = (urlInput && urlInput.value.trim()) || location.href;
+    const img = document.getElementById("qrCodeImg");
+    if (img) img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
+  }
+
+  function showShareMsg(msg) {
+    const el = document.getElementById("shareMsg");
+    el.style.display = "block";
+    el.textContent = msg;
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  function zoomImage(src, caption) {
+    document.getElementById("zoomImg").src = src;
+    document.getElementById("zoomCaption").textContent = caption;
+    openModal("imgModal");
+  }
+
+  loadAllStorage();
+  setLang(currentLang);
+  const qrInput = document.getElementById("qrUrlInput");
+  if (qrInput) {
+    const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    qrInput.value = isLocal ? "http://192.168.31.24:8080/" : location.href;
+    updateQrCode();
+  }
+</script>
+</body>
+</html>
